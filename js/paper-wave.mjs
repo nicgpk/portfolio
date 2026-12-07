@@ -20,7 +20,7 @@ for(const host of hosts) {
  const speed=showcase?.09:middle?-.10:.11;
  const composition=()=>{
   const warm=compact.matches?'#cbc1b266':'#cbc1b2';
-  const colors=middle?['#060808',warm,'#2d645e','#080909']:['#060808','#2d645e',warm,'#080909'];
+  const colors=middle?['#060808',warm,'#3c5652','#080909']:['#060808','#3c5652',warm,'#080909'];
   return {u_colors:colors.map(getShaderColorFromString),u_colorsCount:colors.length,
     u_scale:showcase?.9:compact.matches?(middle?.7:1.18):(middle?.9:1.18),
     u_rotation:showcase?48:compact.matches?(middle?112:18):(middle?128:18),

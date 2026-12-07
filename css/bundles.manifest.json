@@ -2,14 +2,14 @@
   "bundles": {
     "shared-base": {
       "file": "css/bundle-shared-base.css",
-      "href": "css/bundle-shared-base.css?v=01fb466c8dd6",
+      "href": "css/bundle-shared-base.css?v=3e613bd261c6",
       "sources": [
         "css/design-tokens.css",
         "css/folio.css",
         "css/editorial.css",
         "css/studio.css"
       ],
-      "bytes": 168765
+      "bytes": 168763
     },
     "home-layout": {
       "file": "css/bundle-home-layout.css",
@@ -112,7 +112,7 @@
     },
     "resume-layout": {
       "file": "css/bundle-resume-layout.css",
-      "href": "css/bundle-resume-layout.css?v=5d9d20b4b675",
+      "href": "css/bundle-resume-layout.css?v=d0f5569499f7",
       "sources": [
         "css/design-tokens.css",
         "css/teletype.css",
@@ -123,18 +123,18 @@
         "css/resume-portfolio.css",
         "css/vesper-tokens.css"
       ],
-      "bytes": 252748
+      "bytes": 252746
     }
   },
   "shared": {
     "glass": "css/glass.css?v=c2cf4fc80693",
-    "paper-wave": "js/paper-wave.mjs?v=2d189a291d36",
+    "paper-wave": "js/paper-wave.mjs?v=05af3557bd45",
     "glass-demos": "js/glass-demos.mjs?v=67ac5abb2997"
   },
   "routes": {
     "index.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=01fb466c8dd6",
+        "css/bundle-shared-base.css?v=3e613bd261c6",
         "css/bundle-home-layout.css?v=cef072dfdf52",
         "css/glass.css?v=c2cf4fc80693",
         "css/bundle-home-product.css?v=63cd441a9fae"
@@ -143,7 +143,7 @@
     },
     "flow-atlas.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=01fb466c8dd6",
+        "css/bundle-shared-base.css?v=3e613bd261c6",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/glass.css?v=c2cf4fc80693",
         "css/bundle-case-product.css?v=17eb5ca45918",
@@ -153,7 +153,7 @@
     },
     "partner-growth-programs.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=01fb466c8dd6",
+        "css/bundle-shared-base.css?v=3e613bd261c6",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/glass.css?v=c2cf4fc80693",
         "css/bundle-case-product.css?v=17eb5ca45918",
@@ -163,7 +163,7 @@
     },
     "discounting.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=01fb466c8dd6",
+        "css/bundle-shared-base.css?v=3e613bd261c6",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/glass.css?v=c2cf4fc80693",
         "css/bundle-case-product.css?v=17eb5ca45918",
@@ -173,7 +173,7 @@
     },
     "dev-portal.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=01fb466c8dd6",
+        "css/bundle-shared-base.css?v=3e613bd261c6",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/bundle-developer-concepts.css?v=e0b002f0816b",
         "css/glass.css?v=c2cf4fc80693",
@@ -184,7 +184,7 @@
     },
     "resume.html": {
       "stylesheets": [
-        "css/bundle-resume-layout.css?v=5d9d20b4b675",
+        "css/bundle-resume-layout.css?v=d0f5569499f7",
         "css/glass.css?v=c2cf4fc80693"
       ],
       "count": 2
@@ -204,7 +204,7 @@
     "js/wave-worker.mjs": "js/wave-worker.mjs?v=80b2a52a6746",
     "js/wave-worker-host.mjs": "js/wave-worker-host.mjs?v=4d519e8e183b",
     "js/vendor/paper/shader-mount.js": "js/vendor/paper/shader-mount.js?v=e20176f5b0d3",
-    "js/paper-wave.mjs": "js/paper-wave.mjs?v=2d189a291d36"
+    "js/paper-wave.mjs": "js/paper-wave.mjs?v=05af3557bd45"
   },
   "demoModules": {
     "js/calculations.mjs": "js/calculations.mjs?v=a0235d2fae86",
