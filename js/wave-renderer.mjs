@@ -1,5 +1,6 @@
 import { createProgram } from './vendor/paper/create-program.js?v=a876f9fa3017';
 import { vertexShaderSource } from './vendor/paper/vertex-shader.js?v=cd9856f2e071';
+import { grainGradientFragmentShader } from './vendor/paper/shaders/grain-gradient.js?v=04bc77846c4f';
 import { waveFragmentShader } from './wave-shader.mjs?v=e022c55e4682';
 import { cacheWaveNoise } from './wave-noise-cache.mjs?v=0af8ec7a553f';
 
@@ -27,7 +28,10 @@ export class WaveRenderer {
     if (!this.gl) throw new Error('Wave WebGL2 context is unavailable');
     try {
       const gl = this.gl;
-      this.program = createProgram(gl, vertexShaderSource, waveFragmentShader);
+      const fragmentSource = uniforms?.u_shape && uniforms.u_shape !== 1
+        ? grainGradientFragmentShader
+        : waveFragmentShader;
+      this.program = createProgram(gl, vertexShaderSource, fragmentSource);
       if (!this.program) throw new Error('Wave shader compilation failed');
       this.positionBuffer = gl.createBuffer();
       if (!this.positionBuffer) throw new Error('Wave position buffer allocation failed');
@@ -38,7 +42,7 @@ export class WaveRenderer {
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
       this.setupUniforms();
       this.setUniformValues(this.providedUniforms);
-      cacheWaveNoise(this, waveFragmentShader);
+      cacheWaveNoise(this, fragmentSource);
     } catch (error) {
       this.dispose();
       throw error;

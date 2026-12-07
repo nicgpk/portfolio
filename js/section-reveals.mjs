@@ -3,14 +3,14 @@ import { observeDemoReveals } from './demo-reveal.mjs?v=74b6932daa6c';
 
 const ease = 'cubic-bezier(.22,.61,.36,1)';
 const lift = distance => [
-  { opacity: .35, transform: `translateY(${distance}px)` },
+  { opacity: .68, transform: `translateY(${distance}px)` },
   { opacity: 1, transform: 'translateY(0)' },
 ];
 const slide = [
-  { opacity: .35, transform: 'translateX(14px)' },
+  { opacity: .68, transform: 'translateX(8px)' },
   { opacity: 1, transform: 'translateX(0)' },
 ];
-const part = (node, frames, delay = 0, duration = 480) => ({
+const part = (node, frames, delay = 0, duration = 520) => ({
   node, frames, options: { duration, delay, easing: ease, fill: 'both' },
 });
 
@@ -19,10 +19,7 @@ export function sectionRecipe(target, kind) {
     const parts = [];
     const plate = target.querySelector('.editorial-plate-link');
     if (plate) {
-      parts.push(part(plate, [
-        { opacity: .4, transform: 'translateY(14px) scale(.985)' },
-        { opacity: 1, transform: 'translateY(0) scale(1)' },
-      ], 0, 520));
+      parts.push(part(plate, lift(8), 0, 560));
     }
     let step = 0;
     const copy = target.querySelector('.editorial-copy');
@@ -31,19 +28,19 @@ export function sectionRecipe(target, kind) {
         const baseDelay = 45 + Math.min(step, 4) * 45;
         [...child.children].forEach((metric, index) => {
           const delay = baseDelay + index * 45;
-          parts.push(part(metric, lift(6), delay, 420));
+          parts.push(part(metric, lift(4), delay, 480));
           const icon = metric.querySelector?.('.project-metric-icon');
           if (icon) {
             parts.push(part(icon, [
               { clipPath: 'inset(0 100% 0 0)' },
               { clipPath: 'inset(0 0 0 0)' },
-            ], delay + 20, 380));
+            ], delay + 20, 420));
           }
         });
         step++;
       } else {
-        const distance = child.matches?.('h2,h3') ? 12 : 8;
-        parts.push(part(child, lift(distance), 40 + Math.min(step, 5) * 45, 460));
+        const distance = child.matches?.('h2,h3') ? 10 : 6;
+        parts.push(part(child, lift(distance), 40 + Math.min(step, 5) * 45, 520));
         step++;
       }
     }
@@ -77,7 +74,7 @@ export function sectionRecipe(target, kind) {
       { opacity: 1, clipPath: 'inset(0 0 0% 0 round 0px)' },
     ], 0, 600)];
   }
-  return [part(target, lift(target.matches('h2,h3') ? 18 : 10), 0, 520)];
+  return [part(target, lift(target.matches('h2,h3') ? 10 : 6), 0, 540)];
 }
 
 // Editorial content enters once per page visit. Focus and direct anchor jumps

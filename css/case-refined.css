@@ -11,13 +11,16 @@
   }
   .folio.case-refined main#main {position:relative;isolation:isolate;max-width:none;width:100%;margin:0;padding:0;border:0;background:transparent;}
   .case-refined .case-atmosphere {
-    height:1200px;bottom:auto;
-    background:var(--ds-effect-case-atmosphere-background);
-    mask-image:var(--ds-effect-case-atmosphere-mask-image);
+    height:clamp(840px,84vh,1040px);bottom:auto;
+    background:var(--ds-effect-mineral-sphere-backdrop);
+    mask-image:var(--ds-effect-hero-atmosphere-mask-image);
+    -webkit-mask-image:var(--ds-effect-hero-atmosphere-mask-image);
   }
   .case-refined .case-atmosphere::after {
     content:'';position:absolute;inset:0;pointer-events:none;
-    background:var(--ds-effect-case-hero-scrim);
+    background:var(--ds-effect-quiet-dot-grid);
+    mask-image:var(--ds-effect-quiet-grid-mask);
+    -webkit-mask-image:var(--ds-effect-quiet-grid-mask);
   }
   .case-refined .case-atmosphere .paper-wave {height:100%;bottom:0;}
   .folio.case-refined .case-hero {max-width:var(--portfolio-content-width);width:calc(100% - 2 * var(--ds-page-gutter));padding:var(--ds-space-144) 0 var(--ds-space-64);margin:0 auto;border:0;background:transparent;}

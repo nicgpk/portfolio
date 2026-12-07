@@ -1,6 +1,6 @@
 // Paper Shaders 0.0.81, Apache-2.0. Vendored locally; no runtime third-party requests.
 import {getShaderColorFromString} from './vendor/paper/get-shader-color-from-string.js?v=5b4a27c2ff33';
-import {createWorkerWave} from './wave-worker-host.mjs?v=02b1aa4b0ad7';
+import {createWorkerWave} from './wave-worker-host.mjs?v=4d519e8e183b';
 const hosts=document.querySelectorAll('[data-paper-wave]');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const compact=matchMedia('(max-width:767px)');
@@ -17,12 +17,12 @@ for(const host of hosts) {
  const middle=host.dataset.paperWave==='midpage';
  const showcase=['showcase','resume'].includes(host.dataset.paperWave);
  const hero=host.classList.contains('hero-wave');
- const speed=showcase?.12:middle?-.12:.18;
+ const speed=showcase?.09:middle?-.10:.11;
  const composition=()=>{
-  const warm=compact.matches?'#cec8bb66':'#cec8bb';
-  const colors=middle?['#000000',warm,'#204a7e','#000000']:['#000000','#204a7e',warm,'#000000'];
+  const warm=compact.matches?'#cbc1b266':'#cbc1b2';
+  const colors=middle?['#060808',warm,'#2d645e','#080909']:['#060808','#2d645e',warm,'#080909'];
   return {u_colors:colors.map(getShaderColorFromString),u_colorsCount:colors.length,
-    u_scale:showcase?.85:compact.matches?(middle?.7:.85):(middle?.9:1.3),
+    u_scale:showcase?.9:compact.matches?(middle?.7:1.18):(middle?.9:1.18),
     u_rotation:showcase?48:compact.matches?(middle?112:18):(middle?128:18),
     u_offsetX:middle?(compact.matches?.08:.22):0,
     u_offsetY:middle?(compact.matches?-.04:-.12):hero&&compact.matches?-.24:0};
@@ -33,7 +33,7 @@ for(const host of hosts) {
   const initialFrame=middle?38000:12000;
   const uniforms=()=>({
    u_colorBack:getShaderColorFromString('#0a0a0a'),...composition(),
-   u_softness:middle?.9:.84,u_intensity:middle?.56:.32,u_noise:.0308,u_shape:1,
+   u_softness:middle?.90:.88,u_intensity:middle?.32:.28,u_noise:.0308,u_shape:7,
    u_fit:0,u_originX:.5,u_originY:.5,u_worldWidth:0,u_worldHeight:0,
   });
   const mainWave=async(frame=initialFrame)=>{
