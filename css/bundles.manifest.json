@@ -2,14 +2,14 @@
   "bundles": {
     "shared-base": {
       "file": "css/bundle-shared-base.css",
-      "href": "css/bundle-shared-base.css?v=3e0181721937",
+      "href": "css/bundle-shared-base.css?v=fab5ab914b6e",
       "sources": [
         "css/design-tokens.css",
         "css/folio.css",
         "css/editorial.css",
         "css/studio.css"
       ],
-      "bytes": 168803
+      "bytes": 169089
     },
     "home-layout": {
       "file": "css/bundle-home-layout.css",
@@ -49,34 +49,34 @@
     },
     "case-product": {
       "file": "css/bundle-case-product.css",
-      "href": "css/bundle-case-product.css?v=17eb5ca45918",
+      "href": "css/bundle-case-product.css?v=66cffaf13d24",
       "sources": [
         "css/case-refined.css",
         "css/product-surfaces.css"
       ],
-      "bytes": 36839
+      "bytes": 34938
     },
     "growth-product": {
       "file": "css/bundle-growth-product.css",
-      "href": "css/bundle-growth-product.css?v=bdc9d48f9e98",
+      "href": "css/bundle-growth-product.css?v=31fe9b719a83",
       "sources": [
         "css/case-growth.css",
         "css/two-tone.css",
         "css/demo-motion.css",
         "css/demo-backdrops.css"
       ],
-      "bytes": 66600
+      "bytes": 66574
     },
     "discount-product": {
       "file": "css/bundle-discount-product.css",
-      "href": "css/bundle-discount-product.css?v=81fb70c071d5",
+      "href": "css/bundle-discount-product.css?v=6cb9e7e7df27",
       "sources": [
         "css/case-discount.css",
         "css/two-tone.css",
         "css/demo-motion.css",
         "css/demo-backdrops.css"
       ],
-      "bytes": 42423
+      "bytes": 42563
     },
     "developer-concepts": {
       "file": "css/bundle-developer-concepts.css",
@@ -89,7 +89,7 @@
     },
     "developer-product": {
       "file": "css/bundle-developer-product.css",
-      "href": "css/bundle-developer-product.css?v=c9c7371c86d8",
+      "href": "css/bundle-developer-product.css?v=861de4671820",
       "sources": [
         "css/case-developer.css",
         "css/two-tone.css",
@@ -97,22 +97,22 @@
         "css/demo-motion.css",
         "css/demo-backdrops.css"
       ],
-      "bytes": 100022
+      "bytes": 100162
     },
     "flow-atlas-product": {
       "file": "css/bundle-flow-atlas-product.css",
-      "href": "css/bundle-flow-atlas-product.css?v=0b935fe0a3a8",
+      "href": "css/bundle-flow-atlas-product.css?v=2b44b155a4ab",
       "sources": [
         "css/flow-atlas.css",
         "css/two-tone.css",
         "css/demo-motion.css",
         "css/demo-backdrops.css"
       ],
-      "bytes": 44705
+      "bytes": 44892
     },
     "resume-layout": {
       "file": "css/bundle-resume-layout.css",
-      "href": "css/bundle-resume-layout.css?v=232f0be00c9c",
+      "href": "css/bundle-resume-layout.css?v=55fff7a641e5",
       "sources": [
         "css/design-tokens.css",
         "css/teletype.css",
@@ -123,7 +123,7 @@
         "css/resume-portfolio.css",
         "css/vesper-tokens.css"
       ],
-      "bytes": 252786
+      "bytes": 253072
     }
   },
   "shared": {
@@ -134,7 +134,7 @@
   "routes": {
     "index.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=3e0181721937",
+        "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-home-layout.css?v=cef072dfdf52",
         "css/glass.css?v=97414a9d7aaa",
         "css/bundle-home-product.css?v=63cd441a9fae"
@@ -143,48 +143,48 @@
     },
     "flow-atlas.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=3e0181721937",
+        "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/glass.css?v=97414a9d7aaa",
-        "css/bundle-case-product.css?v=17eb5ca45918",
-        "css/bundle-flow-atlas-product.css?v=0b935fe0a3a8"
+        "css/bundle-case-product.css?v=66cffaf13d24",
+        "css/bundle-flow-atlas-product.css?v=2b44b155a4ab"
       ],
       "count": 5
     },
     "partner-growth-programs.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=3e0181721937",
+        "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/glass.css?v=97414a9d7aaa",
-        "css/bundle-case-product.css?v=17eb5ca45918",
-        "css/bundle-growth-product.css?v=bdc9d48f9e98"
+        "css/bundle-case-product.css?v=66cffaf13d24",
+        "css/bundle-growth-product.css?v=31fe9b719a83"
       ],
       "count": 5
     },
     "discounting.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=3e0181721937",
+        "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/glass.css?v=97414a9d7aaa",
-        "css/bundle-case-product.css?v=17eb5ca45918",
-        "css/bundle-discount-product.css?v=81fb70c071d5"
+        "css/bundle-case-product.css?v=66cffaf13d24",
+        "css/bundle-discount-product.css?v=6cb9e7e7df27"
       ],
       "count": 5
     },
     "dev-portal.html": {
       "stylesheets": [
-        "css/bundle-shared-base.css?v=3e0181721937",
+        "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/bundle-developer-concepts.css?v=e0b002f0816b",
         "css/glass.css?v=97414a9d7aaa",
-        "css/bundle-case-product.css?v=17eb5ca45918",
-        "css/bundle-developer-product.css?v=c9c7371c86d8"
+        "css/bundle-case-product.css?v=66cffaf13d24",
+        "css/bundle-developer-product.css?v=861de4671820"
       ],
       "count": 6
     },
     "resume.html": {
       "stylesheets": [
-        "css/bundle-resume-layout.css?v=232f0be00c9c",
+        "css/bundle-resume-layout.css?v=55fff7a641e5",
         "css/glass.css?v=97414a9d7aaa"
       ],
       "count": 2
