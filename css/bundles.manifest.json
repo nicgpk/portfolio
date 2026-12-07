@@ -24,14 +24,14 @@
     },
     "home-product": {
       "file": "css/bundle-home-product.css",
-      "href": "css/bundle-home-product.css?v=63cd441a9fae",
+      "href": "css/bundle-home-product.css?v=6021450823ba",
       "sources": [
         "css/work-index.css",
         "css/product-surfaces.css",
         "css/two-tone.css",
         "css/demo-motion.css"
       ],
-      "bytes": 57852
+      "bytes": 58085
     },
     "case-layout": {
       "file": "css/bundle-case-layout.css",
@@ -127,17 +127,17 @@
     }
   },
   "shared": {
-    "glass": "css/glass.css?v=97414a9d7aaa",
+    "glass": "css/glass.css?v=264acd12fc54",
     "paper-wave": "js/paper-wave.mjs?v=193899fa74b0",
-    "glass-demos": "js/glass-demos.mjs?v=67ac5abb2997"
+    "glass-demos": "js/glass-demos.mjs?v=4c24811c9867"
   },
   "routes": {
     "index.html": {
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-home-layout.css?v=cef072dfdf52",
-        "css/glass.css?v=97414a9d7aaa",
-        "css/bundle-home-product.css?v=63cd441a9fae"
+        "css/glass.css?v=264acd12fc54",
+        "css/bundle-home-product.css?v=6021450823ba"
       ],
       "count": 4
     },
@@ -145,7 +145,7 @@
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
-        "css/glass.css?v=97414a9d7aaa",
+        "css/glass.css?v=264acd12fc54",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-flow-atlas-product.css?v=2b44b155a4ab"
       ],
@@ -155,7 +155,7 @@
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
-        "css/glass.css?v=97414a9d7aaa",
+        "css/glass.css?v=264acd12fc54",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-growth-product.css?v=31fe9b719a83"
       ],
@@ -165,7 +165,7 @@
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
-        "css/glass.css?v=97414a9d7aaa",
+        "css/glass.css?v=264acd12fc54",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-discount-product.css?v=6cb9e7e7df27"
       ],
@@ -176,7 +176,7 @@
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/bundle-developer-concepts.css?v=e0b002f0816b",
-        "css/glass.css?v=97414a9d7aaa",
+        "css/glass.css?v=264acd12fc54",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-developer-product.css?v=861de4671820"
       ],
@@ -185,7 +185,7 @@
     "resume.html": {
       "stylesheets": [
         "css/bundle-resume-layout.css?v=55fff7a641e5",
-        "css/glass.css?v=97414a9d7aaa"
+        "css/glass.css?v=264acd12fc54"
       ],
       "count": 2
     }
@@ -216,7 +216,7 @@
     "js/flow-atlas-demo.mjs": "js/flow-atlas-demo.mjs?v=9047ae5bdf63",
     "js/vendor/d3-shape-3.2.0.mjs": "js/vendor/d3-shape-3.2.0.mjs?v=3fc80db901d4",
     "js/deployment-topology.mjs": "js/deployment-topology.mjs?v=7436a15ee80b",
-    "js/glass-demos.mjs": "js/glass-demos.mjs?v=67ac5abb2997",
+    "js/glass-demos.mjs": "js/glass-demos.mjs?v=4c24811c9867",
     "js/form-validation.mjs": "js/form-validation.mjs?v=8392fafdc2a6",
     "js/interface-icons.mjs": "js/interface-icons.mjs?v=f961f8003e9e",
     "js/evidence-motion.mjs": "js/evidence-motion.mjs?v=a13d7fb58763",

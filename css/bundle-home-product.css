@@ -298,14 +298,14 @@ html[data-motion=off] .folio .process-list > li {transition:none;}
     }
   }
   @media (hover: none), (pointer: coarse), (max-width: 767px) {
-    html:not([data-motion="off"]) .editorial-plate-link.is-plate-visible > img {
-      transform: scale(calc(1 + .024 * var(--plate-focus, 0)));
-      transition: none;
+    html:not([data-motion="off"]) .editorial-plate-link > img {
+      transform: scale(calc(1 + .028 * var(--plate-focus, 0)));
+      transition: transform var(--ds-duration-420) var(--ds-ease-out-expo), opacity var(--ds-duration-420) var(--ds-ease-out-expo);
       will-change: transform, opacity;
     }
-    html:not([data-motion="off"]) .editorial-plate-link.is-plate-visible .editorial-plate-lit {
+    html:not([data-motion="off"]) .editorial-plate-link .editorial-plate-lit {
       opacity: var(--plate-focus, 0);
-      transition: none;
+      transition: opacity var(--ds-duration-420) var(--ds-ease-out-expo), transform var(--ds-duration-420) var(--ds-ease-out-expo);
     }
     html:not([data-motion="off"]) .editorial-plate-link:active > img {
       transform: scale(.99);
@@ -313,6 +313,7 @@ html[data-motion=off] .folio .process-list > li {transition:none;}
     }
     html:not([data-motion="off"]) .editorial-plate-link:active .editorial-plate-lit {
       opacity: 1;
+      transition-duration: var(--ds-duration-180);
     }
   }
   @media (hover: hover) and (pointer: fine) {
