@@ -154,6 +154,10 @@ for (const [file, sequence] of Object.entries(routes)) {
       return block;
     });
   }
+  for (const [moduleFile, versioned] of Object.entries(manifest.waveModules)) {
+    const escaped = moduleFile.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    html = html.replace(new RegExp(`${escaped}(?:\\?[^'"\\s<]*)?`, 'g'), versioned);
+  }
   for (const name of ['paper-wave', 'glass-demos']) {
     const filename = new RegExp(`js/${name}\\.mjs(?:\\?[^'"\\s<]*)?`, 'g');
     html = html.replace(filename, manifest.shared[name]);
