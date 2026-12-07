@@ -238,3 +238,34 @@ test('below-fold tools retain their entrance after the containing principle fini
   assert.equal(card.dataset.sceneState, 'settled');
   assert.equal(tools.dataset.sceneState, 'playing');
 });
+
+test('editorial features choreograph plate, copy, metrics and icon wipes in one staggered sequence', () => {
+  const plate = node('a');
+  const role = node('p');
+  const title = node('h3');
+  const summary = node('p');
+  const icon1 = node('svg');
+  const icon2 = node('svg');
+  const metric1 = node('div', [icon1]);
+  const metric2 = node('div', [icon2]);
+  metric1.querySelector = s => s === '.project-metric-icon' ? icon1 : null;
+  metric2.querySelector = s => s === '.project-metric-icon' ? icon2 : null;
+  const metrics = node('dl', [metric1, metric2]);
+  metrics.matches = s => s === '[data-project-metrics]';
+  const cta = node('a');
+  const copy = node('div', [role, title, summary, metrics, cta]);
+  const feature = node('article', [plate, copy]);
+  feature.querySelector = s => s === '.editorial-plate-link' ? plate : s === '.editorial-copy' ? copy : null;
+  const parts = Array.from(context.sectionRecipe(feature, 'feature'));
+  assert.equal(parts[0].node, plate);
+  assert.equal(parts[0].options.delay, 0);
+  const delayOf = el => parts.find(p => p.node === el).options.delay;
+  assert.ok(delayOf(role) > 0);
+  assert.ok(delayOf(title) > delayOf(role));
+  assert.ok(delayOf(summary) > delayOf(title));
+  assert.ok(delayOf(metric1) > delayOf(summary));
+  assert.ok(delayOf(metric2) > delayOf(metric1));
+  assert.ok(delayOf(icon1) > delayOf(metric1));
+  assert.ok(delayOf(cta) > delayOf(summary));
+  assert.equal(parts.some(p => p.frames.some(f => 'filter' in f)), false, 'feature reveals avoid GPU blur filters');
+});

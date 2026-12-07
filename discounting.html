@@ -135,8 +135,8 @@
     <!-- css-bundles:start -->
     <link rel="stylesheet" href="css/bundle-shared-base.css?v=4fc3fa1639fe" />
     <link rel="stylesheet" href="css/bundle-case-layout.css?v=30a88338f471" />
-    <link rel="stylesheet" href="css/glass.css?v=cf1de73ba5f3" />
-    <link rel="stylesheet" href="css/bundle-case-product.css?v=ae9d0c840a95" />
+    <link rel="stylesheet" href="css/glass.css?v=f13b11a3c1e9" />
+    <link rel="stylesheet" href="css/bundle-case-product.css?v=59ac07f30fef" />
     <link rel="stylesheet" href="css/bundle-discount-product.css?v=81fb70c071d5" />
     <!-- css-bundles:end -->
     <link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-sans.woff2" crossorigin />
@@ -183,31 +183,31 @@
             <p class="case-role">Senior Product Designer · Agoda</p>
             <h1>Know your room rate before you commit.</h1>
             <p class="case-thesis">I redesigned Agoda’s promotions experience to show accommodation partners how their discounts stack.</p>
-            <a class="case-scroll" href="#decisions"
-              >Read the story
-              <span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use
-                    href="images/interface-icons.svg#arrow-down"
-                  /></svg></span
-            ></a>
+            <dl class="case-hero-outcomes" aria-label="Key outcomes">
+              <div><dt>Promotion activation lift</dt><dd>10–12%</dd></div>
+              <div><dt>Partner-support handle time</dt><dd>−3%</dd></div>
+              <div><dt>Top-3 complaint category</dt><dd>Eliminated</dd></div>
+            </dl>
           </div>
         </div>
       </section>
       <div class="case-body">
         <dl class="case-scope"><div><dt>Team</dt><dd>1 Product Owner, 8 Developers, 1 UX Researcher</dd></div><div><dt>Platform</dt><dd>Web, responsive</dd></div><div><dt>Duration</dt><dd>2024 – Ongoing</dd></div><div><dt>Stakeholders</dt><dd>Sr. Product Owner, multiple Sr. Business Owners</dd></div><div><dt>Research</dt><dd>12 partner tests</dd></div><div><dt>My contribution</dt><dd>Promotions design strategy, stakeholder alignment, interaction &amp; visual design</dd></div></dl>
+        <nav aria-label="Case study sections">
+          <ul class="case-chapter-nav">
+            <li><a href="#decisions">Problem</a></li>
+            <li><a href="#process">Research &amp; tradeoffs</a></li>
+            <li><a href="#concept">Net rate simulator</a></li>
+            <li><a href="#booking-breakdown">Nightly breakdown</a></li>
+            <li><a href="#stacking-education">Stacking guide</a></li>
+            <li><a href="#evidence">Outcomes</a></li>
+          </ul>
+        </nav>
         <section class="case-story-section" id="decisions" aria-labelledby="discount-context-title">
           <div class="case-story-copy">
             <h2 id="discount-context-title">Overlapping discounts made earnings hard to predict.</h2>
-            <p>Partners also struggled to understand legacy promotions.</p>
-            <p>Launching new discounting products meant balancing conflicting stakeholder priorities on one of Agoda’s highest-revenue partner pages.</p>
+            <p>When multiple promotions overlapped — such as a 15% Mega Sale, a 10% Mobile Exclusive and a 5% Member Offer — partners could not tell whether they were giving away 30% flat or 27.33% sequentially, and struggled to decode legacy promotion rules.</p>
+            <p>Launching new discounting products meant balancing conflicting stakeholder priorities on one of Agoda’s highest-revenue partner pages without losing partner trust.</p>
           </div>
         </section>
         <dl class="case-shift"><div><dt>Before</dt><dd>Partners had to work out what they would earn when promotions overlapped.</dd></div><div><dt>The design response</dt><dd>A rate preview before committing, a nightly breakdown after booking, and a guide to how discounts stack.</dd></div></dl>
@@ -220,6 +220,16 @@
             <li><h3>Release and measurement</h3><p>We released the changes behind feature flags and measured support handle time, activation rates, and complaint volume.</p></li>
             <li><h3>Refinement after launch</h3><p>We refined the experience over 1.5 years using support tickets and agent feedback.</p></li>
           </ol>
+          <ul class="case-tradeoffs" aria-label="Key design tradeoffs">
+            <li data-tag="Stakeholder tension">
+              <h3>Rate clarity over frictionless activation</h3>
+              <p>Business owners worried that showing exact dollar deductions before launch would deter partners from opting in. Testing with 12 partners and releasing behind feature flags showed the opposite: transparency built confidence, lifting activation 10–12% while eliminating a top-3 complaint category.</p>
+            </li>
+            <li data-tag="End-to-end trust">
+              <h3>Pair pre-launch preview with post-booking proof</h3>
+              <p>A simulator alone could not resolve disputes after guests booked. Connecting the pre-launch rate preview with a per-night booking breakdown and a sequential stacking guide closed the loop for both partners and support agents.</p>
+            </li>
+          </ul>
         </section>
 
         <section class="concept-section case-story-section" id="concept" aria-labelledby="simulator-title">
@@ -414,9 +424,9 @@
       </div>
     </footer>
     <script type="module" src="js/folio.mjs?v=9d82c7487480"></script>
-    <script type="module" src="js/glass-demos.mjs?v=369b0d454262"></script>
+    <script type="module" src="js/glass-demos.mjs?v=a58770df19fe"></script>
     <script type="module">
-      import("./js/glass-demos.mjs?v=369b0d454262").catch(function () {
+      import("./js/glass-demos.mjs?v=a58770df19fe").catch(function () {
         document.documentElement.dataset.motion = "off";
       });
     </script>

@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../js/movie-carousel.mjs', import.meta.url), 'utf8');
 
-function setup({reduced = false, motion = 'on'} = {}) {
+function setup({reduced = false, motion = 'on', coarse = false} = {}) {
   const events = () => ({
     listeners: new Map(),
     addEventListener(type, listener) {this.listeners.set(type, listener);},
@@ -55,10 +55,11 @@ function setup({reduced = false, motion = 'on'} = {}) {
     querySelector: () => track,
   };
   const preference = {...events(), matches: reduced};
+  const pointer = {...events(), matches: coarse};
 
   vm.runInNewContext(source, {
     document,
-    matchMedia: query => query.includes('reduced-motion') ? preference : {matches: false},
+    matchMedia: query => query.includes('reduced-motion') ? preference : query.includes('pointer: coarse') ? pointer : {matches: false},
     MutationObserver: class {
       constructor(callback) {motionChanged = callback;}
       observe() {}
@@ -206,4 +207,12 @@ test('changing motion preferences stops the loop and restores native snap scroll
   setMotion('off');
   assert.equal(posters.length, 5);
   assert.equal(frame(150), false);
+});
+
+test('coarse-pointer touch devices retain native snap scrolling without autoplay drift', () => {
+  const {track, posters, show, frame} = setup({coarse: true});
+  show(true);
+  assert.equal(posters.length, 5);
+  assert.equal(track.style.scrollSnapType, undefined);
+  assert.equal(frame(0), false);
 });

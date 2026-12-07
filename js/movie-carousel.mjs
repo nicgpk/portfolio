@@ -4,9 +4,12 @@ const reelSpeed = 30; // Pixels per second.
 if (track) {
   const cards = [...track.querySelectorAll('.film-card')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointer = matchMedia('(pointer: coarse)');
   const root = document.documentElement;
   const maxScroll = () => track.scrollWidth - track.clientWidth;
   const motionAllowed = () => !reducedMotion.matches && root.dataset.motion !== 'off';
+  // Keep native poster snapping on touch-first mobile devices so swipes stay crisp.
+  const autoplayAllowed = () => motionAllowed() && !coarsePointer.matches;
   const copies = [];
   const stops = () => [...cards, ...copies].map(card => Math.min(card.offsetLeft - cards[0].offsetLeft, maxScroll()));
   let loopWidth = 0;
@@ -48,7 +51,7 @@ if (track) {
   }
 
   function updateLoop() {
-    if (motionAllowed() && copies.length === 0 && track.clientWidth > 0 && maxScroll() > 2) {
+    if (autoplayAllowed() && copies.length === 0 && track.clientWidth > 0 && maxScroll() > 2) {
       for (const card of cards) {
         const copy = card.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
@@ -58,7 +61,7 @@ if (track) {
       track.style.scrollSnapType = 'none';
       track.style.scrollbarWidth = 'none';
       track.append(...copies);
-    } else if (!motionAllowed() && copies.length) {
+    } else if (!autoplayAllowed() && copies.length) {
       const position = loopWidth ? Math.max(0, track.scrollLeft) % loopWidth : 0;
       for (const copy of copies.splice(0)) copy.remove();
       track.scrollLeft = Math.min(position, maxScroll());
@@ -78,7 +81,7 @@ if (track) {
     interactionTimer = setTimeout(() => {
       interactionTimer = undefined;
       syncPlayback();
-    }, 900);
+    }, 2400);
     syncPlayback();
   }
 
@@ -130,6 +133,7 @@ if (track) {
   track.addEventListener('blur', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
   reducedMotion.addEventListener('change', updateLoop);
+  coarsePointer.addEventListener?.('change', updateLoop);
   new MutationObserver(updateLoop).observe(root, {attributeFilter: ['data-motion']});
   new ResizeObserver(updateLoop).observe(track);
   new IntersectionObserver(([entry]) => {

@@ -23,11 +23,13 @@ const bundles = {
   'growth-product': ['case-growth', 'two-tone', 'demo-motion', 'demo-backdrops'],
   'discount-product': ['case-discount', 'two-tone', 'demo-motion', 'demo-backdrops'],
   'developer-concepts': ['vesper-tokens', 'vesper-concepts'],
-  'developer-product': ['case-developer', 'two-tone', 'demo-motion', 'demo-backdrops'],
+  'developer-product': ['case-developer', 'two-tone', 'deployment-topology', 'demo-motion', 'demo-backdrops'],
+  'flow-atlas-product': ['flow-atlas', 'two-tone', 'demo-motion', 'demo-backdrops'],
   'resume-layout': ['design-tokens', 'teletype', 'resume', 'folio', 'studio', 'link-system', 'resume-portfolio', 'vesper-tokens'],
 };
 const routes = {
   'index.html': ['shared-base', 'home-layout', 'glass', 'home-product'],
+  'flow-atlas.html': ['shared-base', 'case-layout', 'glass', 'case-product', 'flow-atlas-product'],
   'partner-growth-programs.html': ['shared-base', 'case-layout', 'glass', 'case-product', 'growth-product'],
   'discounting.html': ['shared-base', 'case-layout', 'glass', 'case-product', 'discount-product'],
   'dev-portal.html': ['shared-base', 'case-layout', 'developer-concepts', 'glass', 'case-product', 'developer-product'],

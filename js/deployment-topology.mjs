@@ -26,5 +26,7 @@ export function initDeploymentTopology(canvas) {
   };
   const observer = new ResizeObserver(draw);
   observer.observe(canvas);
+  observer.observe(source);
+  regions.forEach(node => observer.observe(node));
   draw();
 }

@@ -2,8 +2,9 @@ import { stackDiscounts } from "./calculations.mjs?v=a0235d2fae86";
 import { motionPaused } from "./kinetics.mjs?v=2178cec3bf8c";
 import { animateFeedback } from "./interaction-motion.mjs?v=38b6b647ccc1";
 import "./demo-scenes.mjs?v=74dbb2792744";
-import './section-reveals.mjs?v=cffccb5471d2';
+import './section-reveals.mjs?v=6a601a2e7276';
 import { observeDemoReveals } from './demo-reveal.mjs?v=74b6932daa6c';
+import { initFlowAtlas } from './flow-atlas-demo.mjs?v=9047ae5bdf63';
 
 // Preserve increase semantics while using the shared arrow icon instead of '+'.
 function renderGrowthText(target, text) {
@@ -85,7 +86,7 @@ function register(element, duration, phases, delay = 0) {
   const state = {
     element,
     host,
-    target: element.querySelector(".program-hub-panels,.receipt-promotions,[data-mini-deploy-detail]")
+    target: element.querySelector(".program-hub-panels,.receipt-promotions,.deployment-topology,[data-mini-deploy-detail]")
       || element.querySelector(".hero-programs,.mini-window") || element,
     duration,
     phases,
@@ -407,11 +408,12 @@ for (const receipt of document.querySelectorAll('[data-receipt]')) {
 const deploy = document.querySelector("[data-mini-deploy]");
 if (deploy) {
   // Keep the walkthrough usable if the topology enhancement fails to load.
-  import('./deployment-topology.mjs?v=4818473a33a5').then(({ initDeploymentTopology }) => {
+  import('./deployment-topology.mjs?v=7436a15ee80b').then(({ initDeploymentTopology }) => {
     initDeploymentTopology(deploy.querySelector('.topology-canvas'));
   }).catch(() => {});
   let renderedStep = -1;
   const detail = deploy.querySelector("[data-mini-deploy-detail]");
+  const steps = [...deploy.querySelectorAll(".mini-stages button")];
   const content = [
     [
       "Environment",
@@ -456,6 +458,7 @@ if (deploy) {
     ['Verified · Ready to ship', '10 replicas · Verified'],
   ];
   const render = (step) => {
+    if (renderedStep === step) return;
     const [label, title, rows] = content[step];
     deploy.dataset.topologyStep = String(step);
     const [phaseText, regionMeta] = topologyStepLabels[step] || topologyStepLabels[0];
@@ -483,16 +486,17 @@ if (deploy) {
       dl.append(div);
     }
     detail.append(p, strong, dl);
-    deploy
-      .querySelectorAll(".mini-stages li")
-      .forEach((el, i) =>
-        i === step
-          ? el.setAttribute("aria-current", "step")
-          : el.removeAttribute("aria-current"),
-      );
-    if (renderedStep >= 0 && renderedStep !== step) settlePhase(detail);
+    steps.forEach((button, index) => {
+      if (index === step) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+    if (renderedStep >= 0) settlePhase(detail);
     renderedStep = step;
   };
+  steps.forEach((button, index) => {
+    button.disabled = false;
+    button.addEventListener("click", () => render(index));
+  });
   render(0);
   register(
     deploy.closest("[data-glass-demo]"),
@@ -554,6 +558,10 @@ if (language) {
     ],
     450,
   );
+}
+
+for (const root of document.querySelectorAll('[data-flow-atlas]')) {
+  controllers.push(initFlowAtlas(root, motionPaused, animateFeedback));
 }
 
 function syncMotion() {
@@ -812,17 +820,15 @@ if (nav) {
     const animation = header.animate(
       [
         {
-          opacity: 0.6,
-          transform: "translateX(-50%) translateY(-12px)",
-          filter: "blur(3px)",
+          opacity: 0.5,
+          transform: "translateX(-50%) translateY(-8px)",
         },
         {
           opacity: 1,
           transform: "translateX(-50%) translateY(0)",
-          filter: "blur(0)",
         },
       ],
-      { duration: 650, easing: ease },
+      { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" },
     );
     arrivals.add(animation);
     animation.finished
@@ -831,57 +837,72 @@ if (nav) {
   }
 }
 
-// Card chrome opens its case study; the product examples keep their own input.
-for (const card of document.querySelectorAll('.work-feature')) {
-  const link = card.querySelector('.work-title-link');
-  if (!link) continue;
-  card.classList.add('is-card-linked');
-  const interactive = '.glass-demo-stage,a,button,input,select,textarea,label,summary,[role="button"],[role="link"],[contenteditable]';
-  let origin = null;
-  const release = () => card.classList.remove('is-card-pressed');
-  card.addEventListener('pointerdown', event => {
-    origin = null;
-    if (event.button !== 0 || event.target.closest('.glass-demo-stage,button,input,select,textarea,label,summary,[contenteditable]')) return;
-    origin = {x:event.clientX,y:event.clientY};
-    card.classList.add('is-card-pressed');
-  });
-  // Touch emits pointerleave before its synthesized click; cancellation still
-  // clears the origin when the gesture becomes scrolling instead of a tap.
-  card.addEventListener('pointerleave', event => {release();if(event.pointerType!=='touch')origin=null;});
-  card.addEventListener('pointercancel', () => {release();origin=null;});
-  window.addEventListener('pointerup', release);
-  card.addEventListener('click', event => {
-    const start = origin;
-    origin = null;
-    release();
-    if (event.defaultPrevented || event.button !== 0 || event.target.closest(interactive)
-      || getSelection()?.toString() || !start || Math.hypot(event.clientX-start.x,event.clientY-start.y)>6) return;
-    if (event.ctrlKey || event.metaKey || event.shiftKey) window.open(link.href,'_blank','noopener');
-    else link.click();
-  });
-  document.addEventListener('visibilitychange', () => {if(document.hidden){release();origin=null;}});
-  addEventListener('pagehide', () => {release();origin=null;});
-}
-
-// One finite result-strip reveal. Final numbers remain readable throughout.
-const projectMetrics = document.querySelectorAll('[data-project-metrics]');
-if (projectMetrics.length) {
-  const metricsObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || entry.intersectionRatio < .6 || document.hidden) continue;
-      const strip = entry.target;
-      metricsObserver.unobserve(strip);
-      strip.dataset.metricsRevealed = 'true';
-      if (motionPaused() || document.documentElement.dataset.motion === 'off') continue;
-      for (const icon of strip.querySelectorAll('.project-metric-icon')) {
-        animateFeedback(icon, [{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0 0 0)'}], 500);
+// On touch or narrow mobile viewports, scrub each plate's light and scale through the reading band.
+const editorialPlates = [...document.querySelectorAll('[data-editorial-plate]')];
+const scrollSpotlight = matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)');
+if (editorialPlates.length && 'IntersectionObserver' in window) {
+  const visiblePlates = new Set();
+  const paintedFocus = new WeakMap();
+  let plateFrame = 0;
+  const resetPlate = plate => {
+    if (paintedFocus.has(plate)) {
+      plate.style.removeProperty('--plate-focus');
+      paintedFocus.delete(plate);
+    }
+    plate.classList.remove('is-plate-lit');
+  };
+  const updatePlateSpotlight = () => {
+    plateFrame = 0;
+    const enabled = scrollSpotlight.matches && !document.hidden && !motionPaused() && document.documentElement.dataset.motion !== 'off';
+    if (!enabled) {
+      editorialPlates.forEach(resetPlate);
+      return;
+    }
+    const focalY = innerHeight * 0.42;
+    const plateau = innerHeight * 0.08;
+    const falloff = Math.max(1, innerHeight * 0.30);
+    for (const plate of visiblePlates) {
+      const box = plate.getBoundingClientRect();
+      const center = (box.top + box.bottom) / 2;
+      const distance = Math.abs(center - focalY);
+      const raw = Math.max(0, Math.min(1, 1 - Math.max(0, distance - plateau) / falloff));
+      const focus = raw * raw * (3 - 2 * raw);
+      const formatted = focus.toFixed(3);
+      if (paintedFocus.get(plate) !== formatted) {
+        plate.style.setProperty('--plate-focus', formatted);
+        paintedFocus.set(plate, formatted);
       }
-      for (const value of strip.querySelectorAll('dd > span')) {
-        animateFeedback(value, [{opacity:.6,filter:'blur(2px)'}, {opacity:1,filter:'blur(0)'}], 500);
+      plate.classList.toggle('is-plate-lit', focus > 0.45);
+    }
+  };
+  const schedulePlateSpotlight = () => {
+    if (!plateFrame && (visiblePlates.size || !scrollSpotlight.matches)) {
+      plateFrame = requestAnimationFrame(updatePlateSpotlight);
+    }
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('is-plate-visible', entry.isIntersecting);
+      if (entry.isIntersecting) visiblePlates.add(entry.target);
+      else {
+        visiblePlates.delete(entry.target);
+        resetPlate(entry.target);
       }
     }
-  }, {threshold:.6});
-  projectMetrics.forEach(strip => metricsObserver.observe(strip));
+    schedulePlateSpotlight();
+  }, { rootMargin: '80px 0px' });
+  editorialPlates.forEach(plate => observer.observe(plate));
+  addEventListener('scroll', schedulePlateSpotlight, { passive: true });
+  addEventListener('resize', schedulePlateSpotlight, { passive: true });
+  scrollSpotlight.addEventListener?.('change', () => {
+    if (!plateFrame) plateFrame = requestAnimationFrame(updatePlateSpotlight);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!plateFrame) plateFrame = requestAnimationFrame(updatePlateSpotlight);
+  });
+  document.addEventListener('portfolio:motionchange', () => {
+    if (!plateFrame) plateFrame = requestAnimationFrame(updatePlateSpotlight);
+  });
 }
 
 // Preserve the marquee's position while it is offscreen or the tab is hidden.

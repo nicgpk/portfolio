@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      document.documentElement.dataset.motion = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches
+        ? "off"
+        : "on";
+    </script>
+    <meta charset="UTF-8" />
+    <style media="(prefers-reduced-motion: no-preference)">@view-transition {navigation:auto;}</style>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Flow Atlas — Nicholas Gwee</title>
+    <meta name="description" content="An open-source tool by Nicholas Gwee for recording web app journeys, comparing branches against a baseline and sharing an offline walkthrough." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nicgpk.github.io/portfolio/flow-atlas.html" />
+    <meta property="og:title" content="Flow Atlas — Nicholas Gwee" />
+    <meta property="og:description" content="An open-source tool by Nicholas Gwee for recording web app journeys, comparing branches against a baseline and sharing an offline walkthrough." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nicgpk.github.io/portfolio/flow-atlas.html" />
+    <meta property="og:site_name" content="Nicholas Gwee Portfolio" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://nicgpk.github.io/portfolio/images/og-share.png?v=2" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nicholas Gwee, Product Design Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Flow Atlas — Nicholas Gwee" />
+    <meta name="twitter:description" content="An open-source tool by Nicholas Gwee for recording web app journeys, comparing branches against a baseline and sharing an offline walkthrough." />
+    <meta name="twitter:image" content="https://nicgpk.github.io/portfolio/images/og-share.png?v=2" />
+    <meta name="twitter:image:alt" content="Nicholas Gwee, Product Design Lead" />
+    <link rel="icon" href="favicon.ico?v=glass-mark" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=glass-mark" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=glass-mark" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=glass-mark" />
+    <link
+      rel="apple-touch-icon"
+      sizes="192x192"
+      href="apple-touch-icon.png?v=glass-mark"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://nicgpk.github.io/portfolio/flow-atlas.html#webpage",
+            "url": "https://nicgpk.github.io/portfolio/flow-atlas.html",
+            "name": "Flow Atlas — Nicholas Gwee",
+            "description": "An open-source tool by Nicholas Gwee for recording web app journeys, comparing branches against a baseline and sharing an offline walkthrough.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://nicgpk.github.io/portfolio/#website"
+            },
+            "mainEntity": {
+              "@id": "https://nicgpk.github.io/portfolio/flow-atlas.html#software"
+            },
+            "breadcrumb": {
+              "@id": "https://nicgpk.github.io/portfolio/flow-atlas.html#breadcrumb"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://nicgpk.github.io/portfolio/flow-atlas.html#software",
+            "name": "Flow Atlas",
+            "description": "An open-source tool by Nicholas Gwee for recording web app journeys, comparing branches against a baseline and sharing an offline walkthrough.",
+            "codeRepository": "https://github.com/nicgpk/flow-atlas",
+            "license": "https://github.com/nicgpk/flow-atlas/blob/main/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "runtimePlatform": "Node.js 22+",
+            "author": {
+              "@type": "Person",
+              "@id": "https://nicgpk.github.io/portfolio/#person",
+              "name": "Nicholas Gwee",
+              "url": "https://nicgpk.github.io/portfolio/"
+            },
+            "mainEntityOfPage": {
+              "@id": "https://nicgpk.github.io/portfolio/flow-atlas.html#webpage"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://nicgpk.github.io/portfolio/flow-atlas.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open-source projects",
+                "item": "https://nicgpk.github.io/portfolio/index.html#projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Flow Atlas",
+                "item": "https://nicgpk.github.io/portfolio/flow-atlas.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preload" as="image" href="images/case-wave-poster.webp" media="(min-width:768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="images/case-wave-mobile.webp" media="(max-width:767px)" fetchpriority="high" />
+    <!-- css-bundles:start -->
+    <link rel="stylesheet" href="css/bundle-shared-base.css?v=4fc3fa1639fe" />
+    <link rel="stylesheet" href="css/bundle-case-layout.css?v=30a88338f471" />
+    <link rel="stylesheet" href="css/glass.css?v=f13b11a3c1e9" />
+    <link rel="stylesheet" href="css/bundle-case-product.css?v=59ac07f30fef" />
+    <link rel="stylesheet" href="css/bundle-flow-atlas-product.css?v=0b935fe0a3a8" />
+    <!-- css-bundles:end -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="fonts/ibm-plex-sans.woff2"
+      crossorigin
+    />
+  </head>
+  <body class="folio case-study case-refined atlas-case">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <a class="wordmark" href="index.html" aria-label="Nicholas Gwee home"
+        ><span class="header-logo-mark" aria-hidden="true">&gt;</span></a
+      ><span class="nav-identity"
+        >Nicholas Gwee<small>Product Design Lead</small></span
+      >
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="true">Work</a
+        ><a href="index.html#about">About</a><a href="resume.html">Resume</a>
+      </nav>
+      <div class="nav-end">
+        <ul class="nav-social" aria-label="Contact and profiles">
+          <li><a href="mailto:nicholasgweepk@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"/><path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/nicholasgwee/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+          <li><a href="https://github.com/nicgpk" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+        </ul>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="glass-atmosphere case-atmosphere" aria-hidden="true"><div class="paper-wave case-wave" data-paper-wave data-wave-eager></div></div>
+      <section class="case-hero" aria-labelledby="case-title">
+        <a class="back-link" href="index.html#projects"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#arrow-left" /></svg> Open-source projects</a>
+        <div class="case-hero-layout">
+          <div class="case-hero-copy">
+            <p class="case-project-label">Flow Atlas</p>
+            <p class="case-role">Personal Project · Open Source · MIT</p>
+            <h1 id="case-title">Map a journey through a working app.</h1>
+            <p class="case-thesis">I built Flow Atlas so designers can turn the paths they try in a working prototype into a map their team can explore.</p>
+          </div>
+        </div>
+      </section>
+      <div class="case-body">
+        <dl class="case-scope">
+          <div><dt>Type</dt><dd>Open-source design and QA tool</dd></div>
+          <div><dt>Package</dt><dd><code>@ngweepk/flow-atlas</code> · MIT</dd></div>
+          <div><dt>Stack</dt><dd>Node.js 22+, Playwright, Chromium, Dagre and vanilla HTML, CSS and JavaScript</dd></div>
+          <div><dt>Repository</dt><dd><a href="https://github.com/nicgpk/flow-atlas" target="_blank" rel="noopener noreferrer">nicgpk/flow-atlas</a></dd></div>
+          <div><dt>Live examples</dt><dd><a href="https://nicgpk.github.io/flow-atlas/" target="_blank" rel="noopener noreferrer">Review walkthrough</a> · <a href="https://nicgpk.github.io/flow-atlas/graph-preview.html" target="_blank" rel="noopener noreferrer">Production examples</a></dd></div>
+          <div><dt>Role</dt><dd>Creator, product designer and developer</dd></div>
+        </dl>
+        <nav aria-label="Project overview sections">
+          <ul class="case-chapter-nav">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#interactive-map">Interactive workspace</a></li>
+            <li><a href="#workflow">How it works</a></li>
+            <li><a href="#craft">Real-world evaluations</a></li>
+            <li><a href="#cli">CLI quickstart</a></li>
+          </ul>
+        </nav>
+        <section class="case-story-section" id="problem" aria-labelledby="problem-title">
+          <div class="case-story-copy">
+            <h2 id="problem-title">A prototype shows one path at a time.</h2>
+            <p>When designers work directly in a prototype, the flow takes shape screen by screen. A reviewer can click straight from draft to approval and miss the route through revision. Mapping both paths by hand leaves the designer with a separate diagram to update as the prototype changes.</p>
+            <p>I wanted the map to come from the walkthrough itself. Flow Atlas connects the paths a designer records in the browser and shows where they meet again. At handoff, QA can follow the revision path and check whether the draft kept its title on the way to approval.</p>
+          </div>
+        </section>
+        <section class="case-story-section" id="interactive-map" aria-labelledby="map-title">
+          <div class="case-story-copy">
+            <h2 id="map-title">Follow a draft through review.</h2>
+            <p>Select <strong>Request changes</strong> to trace the revision path back to approval. Open <strong>Compare</strong> to see a run where clicking Approve left the draft in review.</p>
+          </div>
+          <div class="product-surface atlas-demo" data-flow-atlas="workspace" data-branch="all" role="group" aria-label="Interactive Flow Atlas workspace">
+            <div class="atlas-toolbar">
+              <strong class="atlas-brand"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#network" /></svg>Review a draft</strong>
+              <div class="atlas-modes" role="group" aria-label="Workspace mode">
+                <button type="button" data-atlas-mode="flowboard" aria-pressed="true" disabled>Flowboard</button>
+                <button type="button" data-atlas-mode="compare" aria-pressed="false" disabled>Compare</button>
+              </div>
+            </div>
+            <div data-atlas-board>
+              <div class="atlas-board-controls">
+                <div class="atlas-branches" role="group" aria-label="Filter branches">
+                  <button type="button" data-atlas-branch="all" aria-pressed="true" disabled>All (2)</button>
+                  <button type="button" data-atlas-branch="approve" aria-pressed="false" disabled>Approve draft</button>
+                  <button type="button" data-atlas-branch="changes" aria-pressed="false" disabled>Request changes</button>
+                </div>
+                <div class="atlas-playback" role="group" aria-label="Walk through this branch">
+                  <button type="button" data-atlas-move="-1" disabled>Previous</button>
+                  <button type="button" data-atlas-play disabled>Play</button>
+                  <button type="button" data-atlas-move="1" disabled>Next</button>
+                </div>
+              </div>
+              <div class="atlas-canvas" role="group" aria-label="Review flow. A draft enters review, then goes to approval directly or through changes requested.">
+                <div class="atlas-map">
+                  <span class="atlas-edge atlas-edge--submit" aria-hidden="true"><i></i><span>Submit</span></span>
+                  <span class="atlas-edge atlas-edge--approve" aria-hidden="true"><i></i><span>Approve</span></span>
+                  <span class="atlas-edge atlas-edge--request" aria-hidden="true"><i></i><span>Request</span></span>
+                  <span class="atlas-edge atlas-edge--rejoin" aria-hidden="true"><i></i><span>Revise</span></span>
+                  <button type="button" class="atlas-node" data-atlas-step="draft" aria-pressed="false" disabled>
+                    <span class="atlas-thumb" aria-hidden="true">
+                      <span class="atlas-thumb-bar">Draft editor</span>
+                      <span class="atlas-thumb-sheet"><b>Untitled</b><i></i><em>Save draft</em></span>
+                    </span>
+                    <span class="atlas-node-name"><i class="atlas-dot" data-tone="verified" aria-hidden="true"></i>Draft</span>
+                  </button>
+                  <button type="button" class="atlas-node" data-atlas-step="review" aria-pressed="true" disabled>
+                    <span class="atlas-thumb" aria-hidden="true">
+                      <span class="atlas-thumb-bar">Review queue</span>
+                      <span class="atlas-thumb-sheet"><b>Release notes</b><i></i><em>Review</em></span>
+                    </span>
+                    <span class="atlas-node-name"><i class="atlas-dot" data-tone="progress" aria-hidden="true"></i>In review</span>
+                  </button>
+                  <button type="button" class="atlas-node" data-atlas-step="changes" aria-pressed="false" disabled>
+                    <span class="atlas-thumb" aria-hidden="true">
+                      <span class="atlas-thumb-bar">Revision</span>
+                      <span class="atlas-thumb-sheet"><b>Release notes</b><i></i><em>Edit draft</em></span>
+                    </span>
+                    <span class="atlas-node-name"><i class="atlas-dot" data-tone="alternate" aria-hidden="true"></i>Changes requested</span>
+                  </button>
+                  <button type="button" class="atlas-node" data-atlas-step="approved" aria-pressed="false" disabled>
+                    <span class="atlas-thumb" aria-hidden="true">
+                      <span class="atlas-thumb-bar">Decision</span>
+                      <span class="atlas-thumb-sheet"><b>Release notes</b><i></i><em>Approved</em></span>
+                    </span>
+                    <span class="atlas-node-name"><i class="atlas-dot" data-tone="verified" aria-hidden="true"></i>Approved</span>
+                  </button>
+                </div>
+              </div>
+              <div class="atlas-dock" role="group" aria-label="Step Dock">
+                <div class="atlas-dock-head">
+                  <span class="atlas-kicker">Step Dock</span>
+                  <strong data-atlas-field="name">In review</strong>
+                  <span class="atlas-badge" data-atlas-badge data-tone="progress"><i class="atlas-dot" aria-hidden="true"></i><span data-atlas-field="badge">In progress</span></span>
+                </div>
+                <div class="atlas-dock-body">
+                  <dl class="atlas-observations">
+                    <div><dt>Trigger</dt><dd data-atlas-field="trigger">Submit for review</dd></div>
+                    <div><dt>Status</dt><dd data-atlas-field="statusDelta">Draft → In review</dd></div>
+                    <div><dt>Title</dt><dd data-atlas-field="titleDelta">Untitled → Release notes</dd></div>
+                  </dl>
+                  <div class="atlas-screen">
+                    <span class="atlas-screen-bar"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#panel-top" /></svg>Document review</span>
+                    <div class="atlas-screen-body">
+                      <strong data-atlas-field="title">Release notes</strong>
+                      <span class="atlas-screen-status" data-atlas-field="name">In review</span>
+                      <span class="atlas-screen-message" data-atlas-field="message">Awaiting a decision</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="atlas-compare" data-atlas-compare data-layout="side-by-side" hidden>
+              <div class="atlas-compare-head">
+                <div><span class="atlas-kicker">Approve draft</span><strong>Baseline → Latest</strong></div>
+                <span class="atlas-badge" data-tone="warning"><i class="atlas-dot" aria-hidden="true"></i>Needs review</span>
+              </div>
+              <div class="atlas-comparison-controls" role="group" aria-label="Screenshot comparison layout">
+                <button type="button" data-atlas-comparison="side-by-side" aria-pressed="true" disabled>Side-by-side</button>
+                <button type="button" data-atlas-comparison="swipe" aria-pressed="false" disabled>Swipe</button>
+              </div>
+              <div class="atlas-compare-labels" aria-hidden="true"><strong>Baseline</strong><strong>Latest</strong></div>
+              <div class="atlas-captures">
+                <div class="atlas-capture" data-atlas-baseline role="group" aria-label="Baseline screen">
+                  <div class="atlas-screen">
+                    <span class="atlas-screen-bar"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#panel-top" /></svg>Document review</span>
+                    <div class="atlas-screen-body">
+                      <strong>Release notes</strong>
+                      <span class="atlas-screen-status">Approved</span>
+                      <span class="atlas-decision" data-tone="verified">
+                        <svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="images/interface-icons.svg#circle-check" /></svg>
+                        Approved for release
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="atlas-capture" role="group" aria-label="Latest screen">
+                  <div class="atlas-screen">
+                    <span class="atlas-screen-bar"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#panel-top" /></svg>Document review</span>
+                    <div class="atlas-screen-body">
+                      <strong>Release notes</strong>
+                      <span class="atlas-screen-status">In review</span>
+                      <span class="atlas-decision" data-tone="warning">
+                        <svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="images/interface-icons.svg#clock" /></svg>
+                        Awaiting a decision
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span class="atlas-divider" data-atlas-divider aria-hidden="true"></span>
+              </div>
+              <div class="atlas-slider" data-atlas-slider hidden>
+                <label for="atlas-swipe">Baseline visible</label><span data-atlas-percent aria-hidden="true">50%</span>
+                <input id="atlas-swipe" type="range" min="0" max="100" value="50" data-atlas-swipe aria-valuetext="50% baseline visible" disabled />
+              </div>
+              <dl class="atlas-observations atlas-diff" aria-label="Observed changes from baseline to latest">
+                <div><dt>Status</dt><dd>Approved → In review</dd></div>
+                <div><dt>Title</dt><dd>Release notes (unchanged)</dd></div>
+              </dl>
+            </div>
+            <span class="sr-only" role="status" data-atlas-announcement></span>
+          </div>
+          <p class="artifact-note">These schematic screens illustrate the local example. The hosted viewer includes the captured screenshots. <a href="https://nicgpk.github.io/flow-atlas/" target="_blank" rel="noopener noreferrer">Open the live Flow Atlas viewer</a></p>
+        </section>
+        <section class="case-story-section" id="workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">From recording to a shared walkthrough.</h2>
+          <ol class="atlas-workflow">
+            <li><h3>Record without JSON</h3><p>Walk through the app in Chromium. Use <strong>+ Capture step</strong> in the floating recorder or press <kbd>Alt+Shift+S</kbd> at each screen you want to keep.</p></li>
+            <li><h3>Map forks and joins</h3><p>Record another path from the same starting point. The flowboard connects the screens, and its Step Dock follows the selected card through to the join.</p></li>
+            <li><h3>Compare against a baseline</h3><p>Choose <strong>Save as baseline</strong> before the next capture. Review changed DOM values alongside the screenshots, side by side or with a swipe.</p></li>
+            <li><h3>Export one offline HTML file</h3><p>Choose <strong>Share → Download HTML</strong>. The recipient can explore the map, thumbnails and both themes offline in a browser.</p></li>
+          </ol>
+        </section>
+        <section class="case-story-section" id="craft" aria-labelledby="craft-title">
+          <div class="case-story-copy">
+            <h2 id="craft-title">Keeping the capture trustworthy.</h2>
+            <p>Playwright opens a fresh Chromium context for each path so cookies and browser storage from one branch cannot leak into the next. Dagre lays out the forks and joins, and embedding the layout, viewer and screenshots into one offline HTML file lets teammates inspect a run with zero setup.</p>
+            <p>A visual-first flow needs only steps and screens, while assertion-backed flows catch subtle state regressions across real apps:</p>
+          </div>
+          <ul class="case-eval-grid" aria-label="Real-world application evaluations">
+            <li>
+              <strong>SVG-Edit · Discard path</strong>
+              <p>Taking Save on the discard branch left a layer named “Discard me” where the capture expected “Draft”.</p>
+            </li>
+            <li>
+              <strong>Gitea · Signed-in persistence</strong>
+              <p>A closing comment persisted while the issue itself remained open — caught by pairing DOM state with the captured screen.</p>
+            </li>
+            <li>
+              <strong>PocketBase · Discarded draft</strong>
+              <p>Searching for a discarded draft exposed a record that had silently been saved to the backend.</p>
+            </li>
+          </ul>
+          <p class="artifact-note"><a href="https://nicgpk.github.io/flow-atlas/graph-preview.html" target="_blank" rel="noopener noreferrer">Inspect the production examples</a> · <a href="https://github.com/nicgpk/flow-atlas/tree/main/evaluation/fullstack" target="_blank" rel="noopener noreferrer">Read the signed-in app evaluations</a></p>
+        </section>
+        <section class="case-story-section" id="cli" aria-labelledby="cli-title">
+          <div class="case-story-copy">
+            <h2 id="cli-title">Record your first flow.</h2>
+            <p>Start your app and install the package with Node.js 22 or newer, then capture steps in Chromium. Choose <strong>Save &amp; finish</strong> to write <code>flow-atlas.config.json</code> (add <code>--mobile</code> for 390 × 844 or <code>--path &lt;id&gt;</code> for another branch).</p>
+          </div>
+          <pre class="atlas-command"><code>npm install -D @ngweepk/flow-atlas
+npx flow-atlas record http://localhost:3000</code></pre>
+          <p>The config points to a running app with <code>baseURL</code> or a static site with <code>publicDir</code>; add <code>observe</code> to read DOM values and <code>expect</code> to assert state at any step.</p>
+          <details class="case-disclosure">
+            <summary id="cli-reference">CLI reference (6 commands)</summary>
+            <div class="case-story-table-wrap" role="region" tabindex="0" aria-labelledby="cli-reference">
+              <table class="case-story-table">
+                <thead><tr><th scope="col">Command</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>flow-atlas init</code></th><td>Write a starter config with two steps.</td></tr>
+                  <tr><th scope="row"><code>flow-atlas record &lt;url&gt;</code></th><td>Open the recorder on the target app and save a flow or branch.</td></tr>
+                  <tr><th scope="row"><code>flow-atlas</code></th><td>Capture the configured flows and serve the local viewer at the printed URL.</td></tr>
+                  <tr><th scope="row"><code>flow-atlas capture [--save-baseline]</code></th><td>Replay the flows headlessly and optionally pin this capture.</td></tr>
+                  <tr><th scope="row"><code>flow-atlas baseline [--clear]</code></th><td>Pin the latest capture or clear the baseline to compare consecutive runs.</td></tr>
+                  <tr><th scope="row"><code>flow-atlas export</code></th><td>Write a standalone HTML walkthrough from the captured evidence.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <div class="case-next">
+          <a href="partner-growth-programs.html">Next: Partner Growth Programs <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#arrow-up-right" /></svg></a>
+          <a href="index.html">All work</a>
+        </div>
+      </div>
+    </main>
+    <footer class="folio-footer">
+      <div class="glass-atmosphere footer-atmosphere" aria-hidden="true"><div class="paper-wave footer-wave" data-paper-wave="footer"></div></div>
+      <img
+        class="footer-landscape"
+        src="images/footer-landscape.svg"
+        width="1440"
+        height="480"
+        loading="lazy"
+        alt=""
+        aria-hidden="true"
+      />
+      <div class="footer-invitation">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Good design starts with a conversation.</h2>
+        <p>For product design, strategy and design leadership.</p>
+        <a class="footer-email" href="mailto:nicholasgweepk@gmail.com"
+          ><span class="ui-link-label">nicholasgweepk@gmail.com </span
+          ><span aria-hidden="true"
+            ><svg
+              class="ui-icon ui-action-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use
+                href="images/interface-icons.svg#arrow-up-right"
+              /></svg></span
+        ></a>
+      </div>
+      <div class="footer-bottom">
+        <span>Nicholas Gwee · Bangkok, Thailand</span>
+        <div>
+          <a href="mailto:nicholasgweepk@gmail.com">Email</a
+          ><a href="https://www.linkedin.com/in/nicholasgwee/"
+            >LinkedIn
+            <svg
+              class="ui-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="images/interface-icons.svg#arrow-up-right" /></svg></a
+          ><a href="https://github.com/nicgpk"
+            >GitHub
+            <svg
+              class="ui-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="images/interface-icons.svg#arrow-up-right" /></svg></a
+          ><a href="resume.html"
+            >Resume
+            <svg
+              class="ui-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="images/interface-icons.svg#arrow-up-right" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="js/folio.mjs?v=9d82c7487480"></script>
+    <script type="module">
+      import("./js/glass-demos.mjs?v=a58770df19fe").catch(function () {
+        document.documentElement.dataset.motion = "off";
+      });
+    </script>
+    <script type="module" src="js/paper-wave.mjs?v=dc58bbf523f7"></script>
+  </body>
+</html>
