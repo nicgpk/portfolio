@@ -139,12 +139,12 @@
     </script>
 
     <!-- css-bundles:start -->
-    <link rel="stylesheet" href="css/bundle-shared-base.css?v=3e0181721937" />
+    <link rel="stylesheet" href="css/bundle-shared-base.css?v=fab5ab914b6e" />
     <link rel="stylesheet" href="css/bundle-case-layout.css?v=30a88338f471" />
     <link rel="stylesheet" href="css/bundle-developer-concepts.css?v=e0b002f0816b" />
     <link rel="stylesheet" href="css/glass.css?v=97414a9d7aaa" />
-    <link rel="stylesheet" href="css/bundle-case-product.css?v=17eb5ca45918" />
-    <link rel="stylesheet" href="css/bundle-developer-product.css?v=c9c7371c86d8" />
+    <link rel="stylesheet" href="css/bundle-case-product.css?v=66cffaf13d24" />
+    <link rel="stylesheet" href="css/bundle-developer-product.css?v=861de4671820" />
     <!-- css-bundles:end -->
     <link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-sans.woff2" crossorigin />
     <link rel="modulepreload" href="js/paper-wave.mjs?v=193899fa74b0" />
@@ -176,7 +176,7 @@
     </header>
     <main id="main" tabindex="-1">
       <div class="glass-atmosphere case-atmosphere" aria-hidden="true"><div class="paper-wave case-wave" data-paper-wave data-wave-eager></div></div>
-      <section class="case-hero case-hero--dev">
+      <section class="case-hero case-hero--dev" aria-labelledby="case-title">
         <a class="back-link" href="index.html"
           ><svg
             class="ui-icon"
@@ -192,30 +192,20 @@
         >
         <div class="case-hero-layout">
           <div class="case-hero-copy">
-            <p class="case-project-label">Developer Portal &amp; Deployment</p>
             <p class="case-role">Senior Product Designer · Agoda Engineering</p>
-            <h1>Service creation went from days to minutes.</h1>
-            <p class="case-thesis">I designed Agoda’s Developer Portal to guide service creation and private-cloud deployment.</p>
-            <dl class="case-hero-outcomes" aria-label="Key outcomes">
-              <div><dt>Service setup · down from 1–2 days</dt><dd>6m 8s</dd></div>
-              <div><dt>SUS usability score</dt><dd>61.9 → 68.8</dd></div>
-              <div><dt>Reported deployment ease</dt><dd>4.4/5</dd></div>
-            </dl>
+            <h1 id="case-title">Developer Portal &amp; Deployment</h1>
+            <p class="case-thesis">I designed a portal that cut average service setup from 1–2 working days to 6 minutes 8 seconds.</p>
           </div>
         </div>
       </section>
-      <div class="case-body"><dl class="case-scope"><div><dt>Team</dt><dd>1 Product Owner, 4–5 Engineers, 1 Frontend Engineer</dd></div><div><dt>Platform</dt><dd>Web</dd></div><div><dt>Duration</dt><dd>3 quarters</dd></div><div><dt>My contribution</dt><dd>Developer research, portal navigation and deployment workflow design</dd></div></dl>
-      <nav aria-label="Case study sections">
-        <ul class="case-chapter-nav">
-          <li><a href="#decisions">Problem</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#choices">Architecture</a></li>
-          <li><a href="#service-creation">Service creation</a></li>
-          <li><a href="#deployment">Deployment</a></li>
-          <li><a href="#concept">Interactive walkthrough</a></li>
-          <li><a href="#evidence">Outcomes</a></li>
-        </ul>
-      </nav>
+      <div class="case-body">
+        <nav aria-label="Case study sections">
+          <ul class="case-chapter-nav">
+            <li><a href="#concept">Try the walkthrough</a></li>
+            <li><a href="#evidence">Outcomes</a></li>
+            <li><a href="#project-details">Project details</a></li>
+          </ul>
+        </nav>
 <section class="case-story-section" id="decisions" aria-labelledby="dev-decisions-title"><h2 id="dev-decisions-title">A fragmented platform made service creation slow.</h2><div class="case-story-copy"><p>Creating a service on Agoda’s internal platform took 1–2 working days. Deploying to private cloud relied on Slack and informal know-how. A flat list of links made key workflows hard to find. Leadership had no System Usability Scale (SUS) baseline to measure design improvements.</p></div><div class="case-story-copy"><h3>Design goals</h3><ul class="case-story-list"><li>Make developer experience measurable.</li><li>Support migration from servers to private cloud.</li><li>Make critical work easier to find.</li></ul></div><dl class="case-shift"><div><dt>Before</dt><dd>Service creation took 1–2 working days, without a usability baseline.</dd></div><div><dt>The design response</dt><dd>Task-based navigation, a searchable catalog, in-context guidance and a staged deployment workflow.</dd></div></dl></section><section class="case-story-section" id="research" aria-labelledby="dev-research-title"><h2 id="dev-research-title">What was slowing developers down?</h2><div class="case-story-copy"><p>I studied how developers worked and where they got stuck.</p><p>Developers needed gradual rollouts and help when permissions or unclear terms blocked them. Release managers needed to pick up infrequent workflows when they rotated back into the role.</p></div><div class="case-story-split dev-research-layout"><ol class="case-story-list dev-process-list"><li><strong>Developer interviews</strong><p>Interviewed 15+ developers and learned Kubernetes, Docker and CI/CD to understand their work.</p></li><li><strong>Heuristic evaluation</strong><p>Used Nielsen’s heuristics to document 47 usability issues.</p></li><li><strong>Usability baseline</strong><p>Set a SUS baseline of 61.9 and measured again every two quarters.</p></li><li><strong>Delivery in two phases</strong><p>Phase 1 addressed immediate blockers. Phase 2 focused on automation and approvals.</p></li></ol><figure class="case-story-figure"><a href="images/dev_pc_research.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_pc_research.png" width="972" height="1063" loading="lazy" decoding="async" alt="Developer interview research synthesis board" /></a><figcaption>Themes from 15+ developer interviews.</figcaption></figure></div></section><section class="case-story-section" id="choices" aria-labelledby="dev-choices-title"><h2 id="dev-choices-title">Navigation built around developer tasks.</h2><div class="case-story-copy"><p>Task-based navigation and a searchable catalog gave developers a structure they could learn and the team could measure. Manage, Plan, Build, Secure and Monitor follow the development lifecycle. The FAQ keeps documentation accessible.</p><p>The home page groups services, databases, ownership and integrations. It also covers team OKRs, testing, versioning, security and post-deployment monitoring, with quick links and help nearby.</p></div><p class="case-story-note">Product demos. Names, records and configuration values are illustrative.</p><figure class="case-story-figure dev-product-figure" data-demo-backdrop="developer"><div class="dev-history-ui product-surface" role="img" aria-label="Developer portal home with task domain cards">
                 <div class="dev-topbar">
                   <div class="dev-brand"><span class="dev-brand-mark">&lt;&gt;</span> Developer portal</div>
@@ -738,6 +728,15 @@
             to 6 minutes 8 seconds. Deployment ease was rated 4.4 out of 5.
           </p>
           <div class="dev-results-detail"><h3 id="sus-results-heading">Usability progression</h3><p>SUS was measured at baseline, then every two quarters.</p><div class="case-story-table-wrap" role="region" tabindex="0" aria-labelledby="sus-results-heading"><table class="case-story-table" aria-labelledby="sus-results-heading"><thead><tr><th scope="col">Measurement</th><th scope="col">SUS score</th></tr></thead><tbody><tr><th scope="row">22Q4</th><td>61.9</td></tr><tr><th scope="row">23Q2</th><td>63.4</td></tr><tr><th scope="row">23Q4</th><td>68.8</td></tr></tbody></table></div></div>
+        </section>
+        <section class="case-story-section" id="project-details" aria-labelledby="project-details-title">
+          <h2 id="project-details-title">Project details</h2>
+          <dl class="case-scope">
+            <div><dt>Team</dt><dd>1 Product Owner, 4–5 Engineers, 1 Frontend Engineer</dd></div>
+            <div><dt>Platform</dt><dd>Web</dd></div>
+            <div><dt>Duration</dt><dd>3 quarters</dd></div>
+            <div><dt>My contribution</dt><dd>Developer research, portal navigation and deployment workflow design</dd></div>
+          </dl>
         </section>
         <div class="case-next">
           <a href="flow-atlas.html"

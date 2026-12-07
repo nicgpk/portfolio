@@ -133,11 +133,11 @@
     <link rel="preload" as="image" href="images/case-wave-poster.webp" media="(min-width:768px)" fetchpriority="high" />
     <link rel="preload" as="image" href="images/case-wave-mobile.webp" media="(max-width:767px)" fetchpriority="high" />
     <!-- css-bundles:start -->
-    <link rel="stylesheet" href="css/bundle-shared-base.css?v=3e0181721937" />
+    <link rel="stylesheet" href="css/bundle-shared-base.css?v=fab5ab914b6e" />
     <link rel="stylesheet" href="css/bundle-case-layout.css?v=30a88338f471" />
     <link rel="stylesheet" href="css/glass.css?v=97414a9d7aaa" />
-    <link rel="stylesheet" href="css/bundle-case-product.css?v=17eb5ca45918" />
-    <link rel="stylesheet" href="css/bundle-discount-product.css?v=81fb70c071d5" />
+    <link rel="stylesheet" href="css/bundle-case-product.css?v=66cffaf13d24" />
+    <link rel="stylesheet" href="css/bundle-discount-product.css?v=6cb9e7e7df27" />
     <!-- css-bundles:end -->
     <link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-sans.woff2" crossorigin />
     <link rel="modulepreload" href="js/paper-wave.mjs?v=193899fa74b0" />
@@ -169,7 +169,7 @@
     </header>
     <main id="main" tabindex="-1">
       <div class="glass-atmosphere case-atmosphere" aria-hidden="true"><div class="paper-wave case-wave" data-paper-wave data-wave-eager></div></div>
-      <section class="case-hero case-hero--discount">
+      <section class="case-hero case-hero--discount" aria-labelledby="case-title">
         <a class="back-link" href="index.html"
           ><svg
             class="ui-icon"
@@ -185,28 +185,18 @@
         >
         <div class="case-hero-layout">
           <div class="case-hero-copy">
-            <p class="case-project-label">Discounting 2.0</p>
             <p class="case-role">Senior Product Designer · Agoda</p>
-            <h1>Know your room rate before you commit.</h1>
-            <p class="case-thesis">I redesigned Agoda’s promotions experience to show accommodation partners how their discounts stack.</p>
-            <dl class="case-hero-outcomes" aria-label="Key outcomes">
-              <div><dt>Promotion activation lift</dt><dd>10–12%</dd></div>
-              <div><dt>Partner-support handle time</dt><dd>−3%</dd></div>
-              <div><dt>Top-3 complaint category</dt><dd>Eliminated</dd></div>
-            </dl>
+            <h1 id="case-title">Discounting 2.0</h1>
+            <p class="case-thesis">I redesigned the promotions tool so partners can see their final room rate before combining discounts.</p>
           </div>
         </div>
       </section>
       <div class="case-body">
-        <dl class="case-scope"><div><dt>Team</dt><dd>1 Product Owner, 8 Developers, 1 UX Researcher</dd></div><div><dt>Platform</dt><dd>Web, responsive</dd></div><div><dt>Duration</dt><dd>2024 – Ongoing</dd></div><div><dt>Stakeholders</dt><dd>Sr. Product Owner, multiple Sr. Business Owners</dd></div><div><dt>Research</dt><dd>12 partner tests</dd></div><div><dt>My contribution</dt><dd>Promotions design strategy, stakeholder alignment, interaction &amp; visual design</dd></div></dl>
         <nav aria-label="Case study sections">
           <ul class="case-chapter-nav">
-            <li><a href="#decisions">Problem</a></li>
-            <li><a href="#process">Research &amp; tradeoffs</a></li>
-            <li><a href="#concept">Net rate simulator</a></li>
-            <li><a href="#booking-breakdown">Nightly breakdown</a></li>
-            <li><a href="#stacking-education">Stacking guide</a></li>
+            <li><a href="#concept">Try the simulator</a></li>
             <li><a href="#evidence">Outcomes</a></li>
+            <li><a href="#project-details">Project details</a></li>
           </ul>
         </nav>
         <section class="case-story-section" id="decisions" aria-labelledby="discount-context-title">
@@ -337,6 +327,17 @@
             </div>
           </dl>
           <div class="discount-outcome-comparison" aria-label="Reported complaint category change"><div><span>Before</span><strong>Top 3 complaint category</strong></div><div><span>After</span><strong>Complaint category eliminated</strong></div></div>
+        </section>
+        <section class="case-story-section" id="project-details" aria-labelledby="project-details-title">
+          <h2 id="project-details-title">Project details</h2>
+          <dl class="case-scope">
+            <div><dt>Team</dt><dd>1 Product Owner, 8 Developers, 1 UX Researcher</dd></div>
+            <div><dt>Platform</dt><dd>Web, responsive</dd></div>
+            <div><dt>Duration</dt><dd>2024 – Ongoing</dd></div>
+            <div><dt>Stakeholders</dt><dd>Sr. Product Owner, multiple Sr. Business Owners</dd></div>
+            <div><dt>Research</dt><dd>12 partner tests</dd></div>
+            <div><dt>My contribution</dt><dd>Promotions design strategy, stakeholder alignment, interaction &amp; visual design</dd></div>
+          </dl>
         </section>
         <div class="case-next">
           <a href="dev-portal.html"

@@ -78,8 +78,8 @@
 
 .atlas-canvas {
   padding: var(--ds-panel-padding);
-  background: radial-gradient(circle, var(--product-line) 1px, var(--product-raised) 1px);
-  background-size: var(--ds-space-12) var(--ds-space-12);
+  background: radial-gradient(circle, color-mix(in srgb, var(--product-line) 67%, var(--product-raised)) 1px, var(--product-raised) 1px);
+  background-size: var(--ds-space-10) var(--ds-space-10);
 }
 .atlas-map {
   display: grid;

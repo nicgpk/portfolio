@@ -2,8 +2,6 @@
 /* Source: css/case-growth.css */
 /* The complete source story and its product explorations, in the current UI. */
 @media screen {
-  .folio.case-refined .case-hero--growth {padding-block-end:0;}
-  .folio.case-refined .case-hero--growth .case-hero-outcomes {margin-block-end:0;border-block-end:0;}
   .growth-role {margin-top:var(--ds-space-32);padding-top:var(--ds-space-24);border-top:var(--ds-border-thin) solid var(--glass-line);}
   .folio.case-refined .case-story-section .growth-role h3 {margin:0 0 var(--ds-space-16);}
   .growth-validation {margin-top:var(--ds-space-24);padding:var(--ds-space-24);border-radius:var(--ds-radius-panel);background:var(--tone-panel);}
@@ -679,32 +677,36 @@ html[data-motion="off"] .demo-interactive *::after {transition:none !important;a
 
 
 /* Source: css/demo-backdrops.css */
-/* Let the photograph carry through the shell around solid controls and panels. */
+/* A neutral dot grid frames each interactive demo. */
 @media screen and (forced-colors:none) {
-  [data-demo-backdrop="growth"] {
-    --demo-photo:url('../images/demo-growth-terraces.webp');
-  }
-
-  [data-demo-backdrop="discounting"] {
-    --demo-photo:url('../images/demo-discounting-gorge.webp');
-  }
-
-  [data-demo-backdrop="developer"] {
-    --demo-photo:url('../images/demo-developer-basin.webp');
-  }
-
   .folio [data-demo-backdrop],
   .folio.case-refined .concept-canvas[data-demo-backdrop] {
+    position:relative;
+    isolation:isolate;
     display:block;
     min-width:0;
-    padding:var(--demo-inset-block,var(--ds-space-48)) var(--demo-inset-inline,clamp(var(--ds-space-16),5.5%,var(--ds-space-48)));
+    padding:var(--demo-inset-block,var(--ds-space-32)) var(--demo-inset-inline,clamp(var(--ds-space-16),4%,var(--ds-space-36)));
     overflow:hidden;
+    border:var(--ds-border-thin) solid var(--glass-line);
     border-radius:var(--ds-radius-card);
-    background:var(--ds-effect-demo-backdrop-shade), var(--demo-photo) center / cover no-repeat var(--ds-color-foundation);
+    background:var(--ds-color-demo-mat-surface);
+    box-shadow:var(--ds-effect-demo-mat-shadow);
+  }
+
+  .folio [data-demo-backdrop]::before,
+  .folio.case-refined .concept-canvas[data-demo-backdrop]::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:var(--ds-effect-demo-mat-grid);
+    mask-image:var(--ds-effect-demo-mat-grid-mask);
+    -webkit-mask-image:var(--ds-effect-demo-mat-grid-mask);
   }
 
   .growth-pattern-figure[data-demo-backdrop] {
-    --demo-inset-block:var(--ds-space-32);
+    --demo-inset-block:var(--ds-space-28);
   }
 
   .folio [data-demo-backdrop] > .product-surface,
@@ -715,8 +717,10 @@ html[data-motion="off"] .demo-interactive *::after {transition:none !important;a
     --product-line:var(--ds-color-demo-glass-divider);
     --product-control-line:var(--ds-color-demo-glass-control);
     --color-on-accent:var(--ds-color-primary-cta-ink);
+    position:relative;
+    z-index:1;
     min-width:0;
-    background:var(--ds-effect-demo-glass-fill);
+    background:var(--ds-color-demo-glass-shell);
     border:var(--ds-border-thin) solid var(--ds-color-demo-glass-edge);
     border-radius:var(--ds-radius-panel);
     box-shadow:var(--ds-effect-demo-glass-shadow);
@@ -730,16 +734,16 @@ html[data-motion="off"] .demo-interactive *::after {transition:none !important;a
 @media screen and (min-width:768px) and (pointer:fine) and (forced-colors:none) {
   .folio [data-demo-backdrop] > .product-surface,
   .folio.case-refined .concept-canvas[data-demo-backdrop] > .product-surface {
-    -webkit-backdrop-filter:blur(18px);
-    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
   }
 }
 
 @media screen and (max-width:767px) and (forced-colors:none) {
   [data-demo-backdrop],
   .growth-pattern-figure[data-demo-backdrop] {
-    --demo-inset-inline:var(--ds-space-8);
-    --demo-inset-block:var(--ds-space-10);
+    --demo-inset-inline:var(--ds-space-10);
+    --demo-inset-block:var(--ds-space-12);
   }
 }
 
