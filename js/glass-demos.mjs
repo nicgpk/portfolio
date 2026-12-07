@@ -837,17 +837,18 @@ if (nav) {
   }
 }
 
-// On touch or narrow mobile viewports, smoothly damp each plate's light and scale through the reading band.
+// On touch or narrow mobile viewports, update each visible plate's focus target
+// on scroll rAF and let compositor-thread CSS easing smooth scale and glow.
 const editorialPlates = [...document.querySelectorAll('[data-editorial-plate]')];
 const scrollSpotlight = matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)');
 if (editorialPlates.length && 'IntersectionObserver' in window) {
   const visiblePlates = new Set();
-  const focusState = new WeakMap();
+  const paintedFocus = new WeakMap();
   let plateFrame = 0;
-  let lastFrameTime = 0;
   const resetPlate = plate => {
-    focusState.delete(plate);
-    plate.style.removeProperty('--plate-focus');
+    if (paintedFocus.get(plate) === '0') return;
+    paintedFocus.set(plate, '0');
+    plate.style.setProperty('--plate-focus', '0');
   };
   const targetFocusFor = plate => {
     const box = plate.getBoundingClientRect();
@@ -859,44 +860,27 @@ if (editorialPlates.length && 'IntersectionObserver' in window) {
     const raw = Math.max(0, Math.min(1, 1 - Math.max(0, distance - plateau) / falloff));
     return raw * raw * (3 - 2 * raw);
   };
-  const stepPlateSpotlight = (now, immediate = false) => {
+  const updatePlateSpotlight = () => {
     plateFrame = 0;
     const enabled = scrollSpotlight.matches && !document.hidden && !motionPaused() && document.documentElement.dataset.motion !== 'off';
     if (!enabled) {
-      editorialPlates.forEach(resetPlate);
+      editorialPlates.forEach(plate => {
+        paintedFocus.delete(plate);
+        plate.style.removeProperty('--plate-focus');
+      });
       return;
     }
-    const elapsed = lastFrameTime ? Math.min(Math.max(0, now - lastFrameTime), 64) : 16;
-    lastFrameTime = now;
-    const blend = immediate ? 1 : 1 - Math.exp(-elapsed / 140);
-    let settling = false;
     for (const plate of visiblePlates) {
-      const target = targetFocusFor(plate);
-      const entry = focusState.get(plate) ?? { current: target, painted: '' };
-      entry.current = immediate ? target : entry.current + (target - entry.current) * blend;
-      if (Math.abs(target - entry.current) < 0.002) entry.current = target;
-      else settling = true;
-      const formatted = entry.current.toFixed(3);
-      if (entry.painted !== formatted) {
+      const formatted = targetFocusFor(plate).toFixed(3);
+      if (paintedFocus.get(plate) !== formatted) {
         plate.style.setProperty('--plate-focus', formatted);
-        entry.painted = formatted;
+        paintedFocus.set(plate, formatted);
       }
-      focusState.set(plate, entry);
     }
-    if (settling) plateFrame = requestAnimationFrame(stepPlateSpotlight);
-    else lastFrameTime = 0;
   };
-  const schedulePlateSpotlight = (immediate = false) => {
-    if (immediate) {
-      cancelAnimationFrame(plateFrame);
-      plateFrame = 0;
-      lastFrameTime = 0;
-      stepPlateSpotlight(performance.now(), true);
-      return;
-    }
+  const schedulePlateSpotlight = () => {
     if (!plateFrame && (visiblePlates.size || !scrollSpotlight.matches)) {
-      lastFrameTime = performance.now();
-      plateFrame = requestAnimationFrame(stepPlateSpotlight);
+      plateFrame = requestAnimationFrame(updatePlateSpotlight);
     }
   };
   const observer = new IntersectionObserver(entries => {
@@ -911,11 +895,11 @@ if (editorialPlates.length && 'IntersectionObserver' in window) {
     schedulePlateSpotlight();
   }, { rootMargin: '120px 0px' });
   editorialPlates.forEach(plate => observer.observe(plate));
-  addEventListener('scroll', () => schedulePlateSpotlight(), { passive: true });
-  addEventListener('resize', () => schedulePlateSpotlight(true), { passive: true });
-  scrollSpotlight.addEventListener?.('change', () => schedulePlateSpotlight(true));
-  document.addEventListener('visibilitychange', () => schedulePlateSpotlight(true));
-  document.addEventListener('portfolio:motionchange', () => schedulePlateSpotlight(true));
+  addEventListener('scroll', schedulePlateSpotlight, { passive: true });
+  addEventListener('resize', schedulePlateSpotlight, { passive: true });
+  scrollSpotlight.addEventListener?.('change', schedulePlateSpotlight);
+  document.addEventListener('visibilitychange', schedulePlateSpotlight);
+  document.addEventListener('portfolio:motionchange', schedulePlateSpotlight);
 }
 
 // Preserve the marquee's position while it is offscreen or the tab is hidden.
