@@ -2,6 +2,8 @@
 /* Source: css/case-growth.css */
 /* The complete source story and its product explorations, in the current UI. */
 @media screen {
+  .folio.case-refined .case-hero--growth {padding-block-end:0;}
+  .folio.case-refined .case-hero--growth .case-hero-outcomes {margin-block-end:0;border-block-end:0;}
   .growth-role {margin-top:var(--ds-space-32);padding-top:var(--ds-space-24);border-top:var(--ds-border-thin) solid var(--glass-line);}
   .folio.case-refined .case-story-section .growth-role h3 {margin:0 0 var(--ds-space-16);}
   .growth-validation {margin-top:var(--ds-space-24);padding:var(--ds-space-24);border-radius:var(--ds-radius-panel);background:var(--tone-panel);}
@@ -360,6 +362,23 @@
   .pb-ex-card.is-rec {border-color:var(--product-accent);}
   .pb-ex-card.is-dim {color:var(--product-muted);}
   .pb-ex-card-top .hero-product-badge.rec {background:var(--ds-color-status-rec-bg);color:var(--ds-color-status-rec-text);}
+
+  /* Interactive program comparison hub resurfaced inside the case study. */
+  .growth-hub-figure .program-hub > .mini-window-bar {padding-bottom:0;border-bottom:0;}
+  .growth-hub-figure .program-hub > .product-property {padding:var(--ds-space-12) 0 0;border-bottom:0;}
+  .growth-hub-figure .product-property > img {width:var(--ds-size-48);height:var(--ds-size-40);border:0;border-radius:var(--ds-radius-control);object-fit:cover;}
+  .growth-hub-figure .program-hub .mini-symbol:has(img) {width:var(--ds-size-40);height:var(--ds-size-40);background:transparent;}
+  .growth-hub-figure .program-hub .mini-symbol img {width:var(--ds-size-40);height:var(--ds-size-40);border:0;border-radius:var(--ds-radius-legacy-panel);object-fit:contain;}
+  .growth-hub-figure .program-hub .program-hub-summary {min-height:0;}
+  .growth-hub-figure .program-hub .program-exchange {margin:var(--ds-space-12) 0;}
+  .growth-hub-figure .program-hub .program-exchange div {padding:var(--ds-space-10) 0;}
+  .folio.case-refined .case-disclosure .growth-pattern-chapter:first-child {padding-top:var(--ds-space-24);margin-top:0;border-top:0;}
+}
+@media screen and (max-width:767px) {
+  .growth-hub-figure .program-hub .program-hub-tabs {grid-template-columns:1fr;gap:var(--ds-space-6);}
+  .growth-hub-figure .program-hub .program-hub-tabs button {flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--ds-space-10);min-height:var(--ds-size-56);padding:var(--ds-space-10) var(--ds-space-36) var(--ds-space-10) var(--ds-space-12);}
+  .growth-hub-figure .program-hub .program-hub-tabs button > .selection-check {top:50%;right:12px;transform:translateY(-50%);}
+  .growth-hub-figure .program-hub .mini-symbol:has(img),.growth-hub-figure .program-hub .mini-symbol img {width:var(--ds-size-32);height:var(--ds-size-32);}
 }
 
 

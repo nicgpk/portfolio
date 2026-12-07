@@ -142,9 +142,9 @@
     <link rel="stylesheet" href="css/bundle-shared-base.css?v=4fc3fa1639fe" />
     <link rel="stylesheet" href="css/bundle-case-layout.css?v=30a88338f471" />
     <link rel="stylesheet" href="css/bundle-developer-concepts.css?v=e0b002f0816b" />
-    <link rel="stylesheet" href="css/glass.css?v=cf1de73ba5f3" />
-    <link rel="stylesheet" href="css/bundle-case-product.css?v=ae9d0c840a95" />
-    <link rel="stylesheet" href="css/bundle-developer-product.css?v=3f767ec85521" />
+    <link rel="stylesheet" href="css/glass.css?v=f13b11a3c1e9" />
+    <link rel="stylesheet" href="css/bundle-case-product.css?v=59ac07f30fef" />
+    <link rel="stylesheet" href="css/bundle-developer-product.css?v=c9c7371c86d8" />
     <!-- css-bundles:end -->
     <link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-sans.woff2" crossorigin />
   </head>
@@ -190,25 +190,26 @@
             <p class="case-role">Senior Product Designer · Agoda Engineering</p>
             <h1>Service creation went from days to minutes.</h1>
             <p class="case-thesis">I designed Agoda’s Developer Portal to guide service creation and private-cloud deployment.</p>
-            <a class="case-scroll" href="#decisions"
-              >Read the story
-              <span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use
-                    href="images/interface-icons.svg#arrow-down"
-                  /></svg></span
-            ></a>
+            <dl class="case-hero-outcomes" aria-label="Key outcomes">
+              <div><dt>Service setup · down from 1–2 days</dt><dd>6m 8s</dd></div>
+              <div><dt>SUS usability score</dt><dd>61.9 → 68.8</dd></div>
+              <div><dt>Reported deployment ease</dt><dd>4.4/5</dd></div>
+            </dl>
           </div>
         </div>
       </section>
-      <div class="case-body"><dl class="case-scope"><div><dt>Team</dt><dd>1 Product Owner, 4–5 Engineers, 1 Frontend Engineer</dd></div><div><dt>Platform</dt><dd>Web</dd></div><div><dt>Duration</dt><dd>3 quarters</dd></div><div><dt>My contribution</dt><dd>First designer in DevOps. Led the initial Developer Portal and Deployment design across domain research, information architecture, interaction and visual design.</dd></div></dl>
+      <div class="case-body"><dl class="case-scope"><div><dt>Team</dt><dd>1 Product Owner, 4–5 Engineers, 1 Frontend Engineer</dd></div><div><dt>Platform</dt><dd>Web</dd></div><div><dt>Duration</dt><dd>3 quarters</dd></div><div><dt>My contribution</dt><dd>Developer research, portal navigation and deployment workflow design</dd></div></dl>
+      <nav aria-label="Case study sections">
+        <ul class="case-chapter-nav">
+          <li><a href="#decisions">Problem</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#choices">Architecture</a></li>
+          <li><a href="#service-creation">Service creation</a></li>
+          <li><a href="#deployment">Deployment</a></li>
+          <li><a href="#concept">Interactive walkthrough</a></li>
+          <li><a href="#evidence">Outcomes</a></li>
+        </ul>
+      </nav>
 <section class="case-story-section" id="decisions" aria-labelledby="dev-decisions-title"><h2 id="dev-decisions-title">A fragmented platform made service creation slow.</h2><div class="case-story-copy"><p>Creating a service on Agoda’s internal platform took 1–2 working days. Deploying to private cloud relied on Slack and informal know-how. A flat list of links made key workflows hard to find. Leadership had no System Usability Scale (SUS) baseline to measure design improvements.</p></div><div class="case-story-copy"><h3>Design goals</h3><ul class="case-story-list"><li>Make developer experience measurable.</li><li>Support migration from servers to private cloud.</li><li>Make critical work easier to find.</li></ul></div><dl class="case-shift"><div><dt>Before</dt><dd>Service creation took 1–2 working days, without a usability baseline.</dd></div><div><dt>The design response</dt><dd>Task-based navigation, a searchable catalog, in-context guidance and a staged deployment workflow.</dd></div></dl></section><section class="case-story-section" id="research" aria-labelledby="dev-research-title"><h2 id="dev-research-title">What was slowing developers down?</h2><div class="case-story-copy"><p>I studied how developers worked and where they got stuck.</p><p>Developers needed gradual rollouts and help when permissions or unclear terms blocked them. Release managers needed to pick up infrequent workflows when they rotated back into the role.</p></div><div class="case-story-split dev-research-layout"><ol class="case-story-list dev-process-list"><li><strong>Developer interviews</strong><p>Interviewed 15+ developers and learned Kubernetes, Docker and CI/CD to understand their work.</p></li><li><strong>Heuristic evaluation</strong><p>Used Nielsen’s heuristics to document 47 usability issues.</p></li><li><strong>Usability baseline</strong><p>Set a SUS baseline of 61.9 and measured again every two quarters.</p></li><li><strong>Delivery in two phases</strong><p>Phase 1 addressed immediate blockers. Phase 2 focused on automation and approvals.</p></li></ol><figure class="case-story-figure"><a href="images/dev_pc_research.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_pc_research.png" width="972" height="1063" loading="lazy" decoding="async" alt="Developer interview research synthesis board" /></a><figcaption>Themes from 15+ developer interviews.</figcaption></figure></div></section><section class="case-story-section" id="choices" aria-labelledby="dev-choices-title"><h2 id="dev-choices-title">Navigation built around developer tasks.</h2><div class="case-story-copy"><p>Task-based navigation and a searchable catalog gave developers a structure they could learn and the team could measure. Manage, Plan, Build, Secure and Monitor follow the development lifecycle. The FAQ keeps documentation accessible.</p><p>The home page groups services, databases, ownership and integrations. It also covers team OKRs, testing, versioning, security and post-deployment monitoring, with quick links and help nearby.</p></div><p class="case-story-note">Product demos. Names, records and configuration values are illustrative.</p><figure class="case-story-figure dev-product-figure" data-demo-backdrop="developer"><div class="dev-history-ui product-surface" role="img" aria-label="Developer portal home with task domain cards">
                 <div class="dev-topbar">
                   <div class="dev-brand"><span class="dev-brand-mark">&lt;&gt;</span> Developer portal</div>
@@ -296,166 +297,108 @@
                 <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Manage, Plan, Build, Secure and Monitor created a task-based map.</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">Start the form</th>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Before</span>The wizard asked for repository, ownership and tags upfront. It needed guidance and a way to resume.</td>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Skip unused repository steps, guide developers through blockers and let them resume later.</td>
+                <th scope="row" role="rowheader">Handle blockers &amp; handoffs</th>
+                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Before</span>Mandatory repository setup and missing Active Directory (AD) admin groups stalled the form, forcing offline requests and lost progress.</td>
+                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Skip optional repository steps, save progress, and let developers resume after external approvals.</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">Resolve ownership</th>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Before</span>Missing admin groups stopped progress and required an offline AD request.</td>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Save progress so developers can resume after long handoffs.</td>
-              </tr>
-              <tr role="row">
-                <th scope="row" role="rowheader">Understand tags</th>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Before</span>Undocumented platform and system tags caused downstream ownership failures.</td>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Explain ownership and security groups in the wizard. Revisit unnecessary requirements in Phase 2.</td>
-              </tr>
-              <tr role="row">
-                <th scope="row" role="rowheader">Recover from blockers</th>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Before</span>Developers lost their place when they left to search docs or ask in Slack.</td>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Add guidance in the wizard and link to a searchable catalog of ownership, source and impact.</td>
-              </tr>
-              <tr role="row">
-                <th scope="row" role="rowheader">Measure improvement</th>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Before</span>Service creation took 1–2 working days, without a SUS baseline.</td>
-                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Reported creation time fell to 6m 8s. SUS rose from 61.9 to 68.8.</td>
+                <th scope="row" role="rowheader">Clarify ownership &amp; tags</th>
+                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Before</span>Undocumented platform and system tags caused downstream ownership errors and sent developers hunting in Slack.</td>
+                <td role="cell"><span class="dev-flow-comparison-label" aria-hidden="true">Design response</span>Embed ownership and security-group guidance inline and link directly to the searchable component catalog.</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="case-story-split"><div class="case-story-copy"><h3>Phase 1 clarified setup and permissions.</h3><ul class="case-story-list"><li>Skip optional repository setup.</li><li>Show documentation where developers get stuck.</li><li>Let developers resume after waiting on a request.</li><li>Put frequently used pages and quick links on the home page.</li></ul></div><div class="case-story-copy"><h3>Phase 2 focused on deeper workflow changes.</h3><ul class="case-story-list"><li>Revisit ownership and remove unnecessary requirements.</li><li>Reconsider tags developers did not know how to apply.</li><li>Plan longer-term automation and approval workflows.</li></ul></div></div><div class="dev-source-sequence"><figure class="case-story-figure"><a href="images/dev_service+fix+1.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_service+fix+1.png" width="1000" height="584" loading="lazy" decoding="async" alt="Annotated service creation catalog and ownership flow" /></a><figcaption>Guidance at repository and ownership decisions.</figcaption></figure><figure class="case-story-figure"><a href="images/dev_service+fix+2.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_service+fix+2.png" width="1000" height="584" loading="lazy" decoding="async" alt="Annotated service creation ownership and tagging flow" /></a><figcaption>Unclear ownership and tagging requirements.</figcaption></figure><figure class="case-story-figure"><a href="images/dev_service+fix+3.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_service+fix+3.png" width="1000" height="584" loading="lazy" decoding="async" alt="Annotated service creation guidance and request flow" /></a><figcaption>Missing guidance and handoffs during service creation.</figcaption></figure></div></section><section class="case-story-section" id="deployment" aria-labelledby="dev-deployment-title"><h2 id="dev-deployment-title">Private-cloud deployment in three steps.</h2><div class="case-story-copy"><p>The workflow guides developers as they move legacy services from servers to private cloud. Environment, Rollout and Review separate setup, rollout choices and final confirmation.</p><h3>1. Configure the environment.</h3><p>Environment groups the environment name, cluster pool, Docker repository, image tag, health checks, and CPU and memory requests. Guidance explains startup and liveness probes next to the container settings.</p></div><figure class="case-story-figure dev-product-figure" data-demo-backdrop="developer"><div class="dev-history-ui product-surface" role="img" aria-label="Environment setup wizard step">
-                <div class="dev-wizard">
-                  <div class="dev-wiz-bar">
-                    <span class="dev-wiz-close">×</span>
-                    <span class="dev-wiz-name">devops-safe-app</span>
-                    <div class="dev-wiz-steps"><span class="is-active">1. Environment</span><span>2. Rollout</span><span>3. Review</span></div>
-                    <div class="dev-avatar" aria-hidden="true">EN</div>
-                  </div>
-                  <div class="dev-wiz-body">
-                    <div class="dev-crumb">Home <span>&gt;</span> Components <span>&gt;</span> devops-safe-app</div>
-                    <div class="dev-wiz-card">
-                      <div class="dev-wiz-sec">
-                        <div class="dev-wiz-sec-head"><h4>Environment &amp; cluster</h4></div>
-                        <div class="dev-fields">
-                          <div class="dev-field"><span class="dev-field-label">Environment name</span><div class="dev-input dev-mono">staging-mesh</div></div>
-                          <div class="dev-field"><span class="dev-field-label">Cluster Pool</span><div class="dev-select-field">Mesh ▾</div></div>
-                        </div>
+        <ul class="case-tradeoffs" aria-label="Key design tradeoffs">
+          <li data-tag="Scope tradeoff">
+            <h3>Unblock today before automating tomorrow</h3>
+            <p>Full backend automation for AD groups and approvals would have stalled launch for quarters. Phase 1 prioritized inline guidance, optional repo steps, and save-and-resume so developers got immediate relief while engineering tackled automation in Phase 2.</p>
+          </li>
+          <li data-tag="IA tradeoff">
+            <h3>Lifecycle tasks over internal org charts</h3>
+            <p>DevOps tools were previously grouped by the internal teams that owned them. Reorganizing into Manage, Plan, Build, Secure and Monitor matched how engineers actually move from setup to production — especially infrequent release managers rotating back in.</p>
+          </li>
+        </ul>
+        <details class="case-disclosure">
+          <summary>Inspect the annotated legacy service-creation audits (3 screens)</summary>
+          <div class="dev-source-sequence"><figure class="case-story-figure"><a href="images/dev_service+fix+1.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_service+fix+1.png" width="1000" height="584" loading="lazy" decoding="async" alt="Annotated service creation catalog and ownership flow" /></a><figcaption>Guidance at repository and ownership decisions.</figcaption></figure><figure class="case-story-figure"><a href="images/dev_service+fix+2.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_service+fix+2.png" width="1000" height="584" loading="lazy" decoding="async" alt="Annotated service creation ownership and tagging flow" /></a><figcaption>Unclear ownership and tagging requirements.</figcaption></figure><figure class="case-story-figure"><a href="images/dev_service+fix+3.png" target="_blank" rel="noopener" aria-label="Open design artifact at full size (opens in a new tab)"><img src="images/dev_service+fix+3.png" width="1000" height="584" loading="lazy" decoding="async" alt="Annotated service creation guidance and request flow" /></a><figcaption>Missing guidance and handoffs during service creation.</figcaption></figure></div>
+        </details></section><section class="case-story-section" id="deployment" aria-labelledby="dev-deployment-title"><h2 id="dev-deployment-title">Private-cloud deployment in three steps.</h2><div class="case-story-copy"><p>To support migration from legacy servers to private cloud, I split a high-risk deployment flow into three clear checkpoints: <strong>Environment</strong> (image, probes, and pod resources), <strong>Rollout</strong> (Canary 10% → 20% → 30% or Rolling update across regional data centers with Slack monitoring), and <strong>Review</strong> (full configuration sign-off before shipping).</p></div>
+          <div class="case-story-copy">
+            <h3 id="deployment-topology-title">Trace a deployment across three regions.</h3>
+            <p>Select a stage to see how a single container image reaches Hong Kong, Singapore and Amsterdam, or <a href="#concept">try the interactive deployment walkthrough below</a>.</p>
+          </div>
+          <figure class="case-story-figure topology-figure" aria-labelledby="deployment-topology-title" data-glass-demo data-demo-kind="deploy">
+            <div class="mini-window portal-workspace product-surface" data-mini-deploy>
+              <aside class="portal-areas" aria-label="Developer Portal areas">
+                <ul>
+                  <li class="is-current"><img src="images/icon-dev-manage-3d.webp" width="24" height="24" loading="lazy" decoding="async" alt="" /><span>Manage</span></li>
+                  <li><img src="images/icon-dev-plan-3d.webp" width="24" height="24" loading="lazy" decoding="async" alt="" /><span>Plan</span></li>
+                  <li><img src="images/icon-dev-build-3d.webp" width="24" height="24" loading="lazy" decoding="async" alt="" /><span>Build</span></li>
+                  <li><img src="images/icon-dev-secure-3d.webp" width="24" height="24" loading="lazy" decoding="async" alt="" /><span>Secure</span></li>
+                  <li><img src="images/icon-dev-monitor-3d.webp" width="24" height="24" loading="lazy" decoding="async" alt="" /><span>Monitor</span></li>
+                </ul>
+              </aside>
+              <div class="portal-workflow">
+                <div class="mini-window-bar">
+                  <span>Services / Deployment</span>
+                </div>
+                <ol class="mini-stages" aria-label="Deployment stages">
+                  <li><button type="button" aria-controls="portal-topology-map portal-topology-detail" aria-current="step" disabled>Environment</button></li>
+                  <li><button type="button" aria-controls="portal-topology-map portal-topology-detail" disabled>Rollout</button></li>
+                  <li><button type="button" aria-controls="portal-topology-map portal-topology-detail" disabled>Review</button></li>
+                </ol>
+                <figure class="deployment-topology" id="portal-topology-map" aria-label="Example deployment topology: image 98ds12df connects to Hong Kong, Singapore and Amsterdam, with 10 replicas in each region. The canary rollout progresses from 10 to 20 to 30 percent.">
+                  <figcaption>
+                    <svg class="topology-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="5" height="8" rx="1" /><rect x="17" y="2" width="5" height="5" rx="1" /><rect x="17" y="17" width="5" height="5" rx="1" /><path d="M7 12h5M12 12V4.5h5M12 12v7.5h5" /></svg>
+                    <span>Deployment topology</span>
+                    <span class="topology-phase-badge" data-topology-badge>Staging · 30 replicas</span>
+                  </figcaption>
+                  <div class="topology-canvas">
+                    <svg class="topology-links" aria-hidden="true" focusable="false"></svg>
+                    <div class="topology-source topology-node is-active" data-topology-node>
+                      <img class="topology-image-icon" src="images/icon-dev-container-3d.png" width="256" height="256" loading="lazy" decoding="async" alt="" />
+                      <span>Container image</span>
+                      <code>98ds12df</code>
+                    </div>
+                    <div class="topology-regions">
+                      <div class="topology-node" data-topology-node>
+                        <img class="topology-region-icon" src="images/icon-dev-server-3d.png" width="256" height="256" loading="lazy" decoding="async" alt="" />
+                        <strong>Hong Kong</strong>
+                        <span data-topology-region-meta>10 replicas · Ready</span>
+                        <svg class="topology-replicas" viewBox="0 0 34 18" aria-hidden="true"><path d="M1 1h4v4H1zM8 1h4v4H8zM15 1h4v4h-4zM22 1h4v4h-4zM29 1h4v4h-4zM1 12h4v4H1zM8 12h4v4H8zM15 12h4v4h-4zM22 12h4v4h-4zM29 12h4v4h-4z" /></svg>
                       </div>
-                      <div class="dev-wiz-sec">
-                        <div class="dev-wiz-sec-head"><div><h4>Docker image</h4></div></div>
-                        <div class="dev-fields">
-                          <div class="dev-field"><span class="dev-field-label">Repository</span><div class="dev-select-field dev-mono">actions/ansible-runner ▾</div></div>
-                          <div class="dev-field"><span class="dev-field-label">Image tag</span><div class="dev-select-field dev-mono">98ds12df · Latest</div></div>
-                        </div>
+                      <div class="topology-node" data-topology-node>
+                        <img class="topology-region-icon" src="images/icon-dev-server-3d.png" width="256" height="256" loading="lazy" decoding="async" alt="" />
+                        <strong>Singapore</strong>
+                        <span data-topology-region-meta>10 replicas · Ready</span>
+                        <svg class="topology-replicas" viewBox="0 0 34 18" aria-hidden="true"><path d="M1 1h4v4H1zM8 1h4v4H8zM15 1h4v4h-4zM22 1h4v4h-4zM29 1h4v4h-4zM1 12h4v4H1zM8 12h4v4H8zM15 12h4v4h-4zM22 12h4v4h-4zM29 12h4v4h-4z" /></svg>
                       </div>
-                      <div class="dev-wiz-sec">
-                        <div class="dev-wiz-sec-head"><div><h4>Container healthchecks</h4><p>Readiness, startup and liveness probes</p></div></div>
-                        <div class="dev-fields">
-                          <div class="dev-field"><span class="dev-field-label">Readiness</span><div class="dev-select-field">Exec ▾</div></div>
-                          <div class="dev-field"><span class="dev-field-label">Command</span><div class="dev-input is-ph">127.0.0.1:3000</div></div>
-                        </div>
-                      </div>
-                      <div class="dev-wiz-sec">
-                        <div class="dev-wiz-sec-head"><div><h4>Container resource</h4><p>Resources per pod</p></div></div>
-                        <div class="dev-fields">
-                          <div class="dev-field"><span class="dev-field-label">CPU requests</span><div class="dev-select-field">24 Core</div></div>
-                          <div class="dev-field"><span class="dev-field-label">Memory requests</span><div class="dev-select-field">24 Gi</div></div>
-                        </div>
+                      <div class="topology-node" data-topology-node>
+                        <img class="topology-region-icon" src="images/icon-dev-server-3d.png" width="256" height="256" loading="lazy" decoding="async" alt="" />
+                        <strong>Amsterdam</strong>
+                        <span data-topology-region-meta>10 replicas · Ready</span>
+                        <svg class="topology-replicas" viewBox="0 0 34 18" aria-hidden="true"><path d="M1 1h4v4H1zM8 1h4v4H8zM15 1h4v4h-4zM22 1h4v4h-4zM29 1h4v4h-4zM1 12h4v4H1zM8 12h4v4H8zM15 12h4v4h-4zM22 12h4v4h-4zM29 12h4v4h-4z" /></svg>
                       </div>
                     </div>
-                    <div class="dev-wiz-foot"><span class="dev-btn">Next →</span></div>
                   </div>
+                </figure>
+                <div class="mini-deploy-detail" id="portal-topology-detail" data-mini-deploy-detail>
+                  <p>Environment</p>
+                  <strong>staging-mesh</strong>
+                  <dl>
+                    <div><dt>Cluster pool</dt><dd>Mesh</dd></div>
+                    <div><dt>CPU requests</dt><dd>24 cores</dd></div>
+                    <div><dt>Memory requests</dt><dd>24 Gi</dd></div>
+                    <div><dt>Repository</dt><dd>actions/ansible-runner</dd></div>
+                    <div><dt>Image tag</dt><dd>98ds12df</dd></div>
+                    <div><dt>Environment</dt><dd>staging-mesh</dd></div>
+                  </dl>
                 </div>
-              </div></figure><div class="case-story-copy"><h3>2. Control the rollout.</h3><p>Developers choose Canary or Rolling update. The canary example progresses through 10%, 20% and 30%, with replica counts and rollout order per data center. Monitoring connects to Slack and includes a 300-second ramp-up and a 900-second monitoring period.</p></div><figure class="case-story-figure dev-product-figure" data-demo-backdrop="developer"><div class="dev-history-ui product-surface" role="img" aria-label="Rollout setup wizard with canary and DC targets">
-                <div class="dev-wizard">
-                  <div class="dev-wiz-bar">
-                    <span class="dev-wiz-close">×</span>
-                    <span class="dev-wiz-name">devops-safe-app</span>
-                    <div class="dev-wiz-steps"><span class="is-done">1. Environment</span><span class="is-active">2. Rollout</span><span>3. Review</span></div>
-                    <div class="dev-avatar" aria-hidden="true">EN</div>
-                  </div>
-                  <div class="dev-wiz-body">
-                    <div class="dev-wiz-card">
-                      <div class="dev-wiz-sec">
-                        <div class="dev-wiz-sec-head"><h4>Deployment strategy</h4><p>All fields required unless optional</p></div>
-                        <div class="dev-seg"><span class="is-on">Canary</span><span>Rolling update</span></div>
-                        <div class="dev-canary">
-                          <div class="dev-canary-row"><div class="dev-input">10</div>%</div>
-                          <div class="dev-canary-row"><div class="dev-input">20</div>%</div>
-                          <div class="dev-canary-row"><div class="dev-input">30</div>%</div>
-                        </div>
-                      </div>
-                      <div class="dev-wiz-sec">
-                        <div class="dev-wiz-sec-head"><div><h4>Targets setup</h4><p>Replicas and order priority per DC</p></div></div>
-                        <table class="dev-targets">
-                          <thead><tr><th>Targets</th><th>Replicas</th><th>Order</th></tr></thead>
-                          <tbody>
-                            <tr><td>HK · Hong Kong</td><td><span class="dev-num">10</span></td><td><span class="dev-num">1</span></td></tr>
-                            <tr><td>SG · Singapore</td><td><span class="dev-num">10</span></td><td><span class="dev-num">2</span></td></tr>
-                            <tr><td>AM · Amsterdam</td><td><span class="dev-num">10</span></td><td><span class="dev-num">2</span></td></tr>
-                            <tr><td>AS · Ashburn</td><td><span class="dev-num">10</span></td><td><span class="dev-num">2</span></td></tr>
-                          </tbody>
-                        </table>
-                      </div>
-                      <div class="dev-wiz-sec">
-                        <div class="dev-wiz-sec-head"><div><h4>Deployment monitoring</h4></div></div>
-                        <div class="dev-monitor-box">
-                          <span>Applied to all environments</span>
-                          <div class="dev-field" style="margin-bottom:8px"><span class="dev-field-label">Slack channel</span><div class="dev-input">#defaulted_to_component_slackchannel</div></div>
-                          <div class="dev-fields">
-                            <div class="dev-field"><span class="dev-field-label">Ramp up</span><div class="dev-input">300 · 5mins</div></div>
-                            <div class="dev-field"><span class="dev-field-label">Monitoring</span><div class="dev-input">900 · 15mins</div></div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="dev-wiz-foot"><span class="dev-btn">Next →</span></div>
-                  </div>
-                </div>
-              </div></figure><div class="case-story-copy"><h3>3. Inspect the full configuration.</h3><p>Review shows the repository, image, resources, readiness, rollout strategy, monitoring and targets before deployment.</p></div><figure class="case-story-figure dev-product-figure" data-demo-backdrop="developer"><div class="dev-history-ui product-surface" role="img" aria-label="Review and deploy confirmation">
-                <div class="dev-wizard">
-                  <div class="dev-wiz-bar">
-                    <span class="dev-wiz-close">×</span>
-                    <span class="dev-wiz-name">devops-safe-app</span>
-                    <div class="dev-wiz-steps"><span class="is-done">1. Environment</span><span class="is-done">2. Rollout</span><span class="is-active">3. Review</span></div>
-                    <div class="dev-avatar" aria-hidden="true">EN</div>
-                  </div>
-                  <div class="dev-wiz-body">
-                    <div class="dev-wiz-card">
-                      <h3 class="dev-page-title" >devops-safe-app</h3>
-                      <div class="dev-review-block">
-                        <h5>Environment setup</h5>
-                        <dl class="dev-kv">
-                          <div><dt>Environment name</dt><dd class="dev-mono">staging-mesh</dd></div>
-                          <div><dt>Cluster Pool</dt><dd>Mesh</dd></div>
-                          <div><dt>Repository</dt><dd class="dev-mono">actions/ansible-runner</dd></div>
-                          <div><dt>Image tag</dt><dd class="dev-mono">98ds12df · Latest</dd></div>
-                          <div><dt>CPU / Memory</dt><dd>24 Core · 24 Gi</dd></div>
-                          <div><dt>Readiness</dt><dd class="dev-mono">exec · curl :3000/health</dd></div>
-                        </dl>
-                      </div>
-                      <div class="dev-review-block">
-                        <h5>Rollout setup</h5>
-                        <dl class="dev-kv">
-                          <div><dt>Strategy</dt><dd>Canary</dd></div>
-                          <div><dt>Steps</dt><dd>10% → 20% → 30%</dd></div>
-                          <div><dt>Timeout</dt><dd>900s · 15 mins</dd></div>
-                          <div><dt>Slack</dt><dd class="dev-mono">#devops_safe_app</dd></div>
-                        </dl>
-                        <table class="dev-targets">
-                          <thead><tr><th>Targets</th><th>Replicas</th><th>Order</th></tr></thead>
-                          <tbody>
-                            <tr><td>HK · Hong Kong</td><td>10</td><td>1</td></tr>
-                            <tr><td>SG · Singapore</td><td>10</td><td>2</td></tr>
-                            <tr><td>AM · Amsterdam</td><td>10</td><td>1</td></tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                    <div class="dev-wiz-foot"><span class="dev-btn">Deploy</span></div>
-                  </div>
-                </div>
-              </div></figure></section><section class="case-story-section" id="service-detail" aria-labelledby="dev-service-detail-title"><h2 id="dev-service-detail-title">Service details and actions in one place.</h2><div class="case-story-copy"><p>The service detail page groups environments, monitoring and deployment so developers can find key tasks. Catalog, Deployment, Integrations and Security provide the supporting navigation.</p><p>The table shows each environment’s cluster pool, image version, pod health, updater and status. Desired, In progress, Pending and Error show the current state. Engineers can open Monitoring, Quick Deploy or New Environment from the same view.</p></div><figure class="case-story-figure dev-product-figure" data-demo-backdrop="developer"><div class="dev-history-ui product-surface" role="group" aria-label="Service detail for abacus with environments table">
+              </div>
+            </div>
+          </figure>
+        </section>
+        <section class="case-story-section" id="service-detail" aria-labelledby="dev-service-detail-title"><h2 id="dev-service-detail-title">Service details and actions in one place.</h2><div class="case-story-copy"><p>The service detail page groups environments, monitoring and deployment so developers can find key tasks. Catalog, Deployment, Integrations and Security provide the supporting navigation.</p><p>The table shows each environment’s cluster pool, image version, pod health, updater and status. Desired, In progress, Pending and Error show the current state. Engineers can open Monitoring, Quick Deploy or New Environment from the same view.</p></div><figure class="case-story-figure dev-product-figure" data-demo-backdrop="developer"><div class="dev-history-ui product-surface" role="group" aria-label="Service detail for abacus with environments table">
                 <div class="dev-topbar">
                   <div class="dev-brand"><span class="dev-brand-mark">&lt;&gt;</span> Developer portal</div>
                   <div class="dev-nav"><span class="is-active">Catalog</span><span>Team</span><span>Development Lifecycle</span></div>
@@ -791,8 +734,8 @@
           <div class="dev-results-detail"><h3 id="sus-results-heading">Usability progression</h3><p>SUS was measured at baseline, then every two quarters.</p><div class="case-story-table-wrap" role="region" tabindex="0" aria-labelledby="sus-results-heading"><table class="case-story-table" aria-labelledby="sus-results-heading"><thead><tr><th scope="col">Measurement</th><th scope="col">SUS score</th></tr></thead><tbody><tr><th scope="row">22Q4</th><td>61.9</td></tr><tr><th scope="row">23Q2</th><td>63.4</td></tr><tr><th scope="row">23Q4</th><td>68.8</td></tr></tbody></table></div></div>
         </section>
         <div class="case-next">
-          <a href="partner-growth-programs.html"
-            >Next: Partner Growth Programs
+          <a href="flow-atlas.html"
+            >Next: Flow Atlas
             <span aria-hidden="true"
               ><svg
                 class="ui-icon"
@@ -882,9 +825,9 @@
       </div>
     </footer>
     <script type="module" src="js/folio.mjs?v=9d82c7487480"></script>
-    <script type="module" src="js/glass-demos.mjs?v=369b0d454262"></script>
+    <script type="module" src="js/glass-demos.mjs?v=a58770df19fe"></script>
     <script type="module">
-      import("./js/glass-demos.mjs?v=369b0d454262").catch(function () {
+      import("./js/glass-demos.mjs?v=a58770df19fe").catch(function () {
         document.documentElement.dataset.motion = "off";
       });
     </script>

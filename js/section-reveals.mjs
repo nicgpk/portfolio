@@ -15,6 +15,40 @@ const part = (node, frames, delay = 0, duration = 480) => ({
 });
 
 export function sectionRecipe(target, kind) {
+  if (kind === 'feature') {
+    const parts = [];
+    const plate = target.querySelector('.editorial-plate-link');
+    if (plate) {
+      parts.push(part(plate, [
+        { opacity: .4, transform: 'translateY(14px) scale(.985)' },
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
+      ], 0, 520));
+    }
+    let step = 0;
+    const copy = target.querySelector('.editorial-copy');
+    for (const child of copy?.children || []) {
+      if (child.matches?.('[data-project-metrics]')) {
+        const baseDelay = 45 + Math.min(step, 4) * 45;
+        [...child.children].forEach((metric, index) => {
+          const delay = baseDelay + index * 45;
+          parts.push(part(metric, lift(6), delay, 420));
+          const icon = metric.querySelector?.('.project-metric-icon');
+          if (icon) {
+            parts.push(part(icon, [
+              { clipPath: 'inset(0 100% 0 0)' },
+              { clipPath: 'inset(0 0 0 0)' },
+            ], delay + 20, 380));
+          }
+        });
+        step++;
+      } else {
+        const distance = child.matches?.('h2,h3') ? 12 : 8;
+        parts.push(part(child, lift(distance), 40 + Math.min(step, 5) * 45, 460));
+        step++;
+      }
+    }
+    return parts;
+  }
   if (kind === 'experience') {
     return [...target.children].map((node, index) => part(node, slide, 55 + index * 55));
   }
@@ -82,6 +116,8 @@ function register(selector, kind) {
     items.push(item);
   }
 }
+register('.home-narrow .work-projects .glass-section-heading > h2', 'copy');
+register('.home-narrow .editorial-feature', 'feature');
 register('.home-narrow .leadership-copy > :not(.eyebrow),.home-narrow .about-detail > h3', 'copy');
 register('.home-narrow .experience > li', 'experience');
 register('.home-narrow .process-section > .glass-section-heading > *', 'copy');
