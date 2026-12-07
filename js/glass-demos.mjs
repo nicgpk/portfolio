@@ -2,7 +2,7 @@ import { stackDiscounts } from "./calculations.mjs?v=a0235d2fae86";
 import { motionPaused } from "./kinetics.mjs?v=2178cec3bf8c";
 import { animateFeedback } from "./interaction-motion.mjs?v=38b6b647ccc1";
 import "./demo-scenes.mjs?v=74dbb2792744";
-import './section-reveals.mjs?v=6a601a2e7276';
+import './section-reveals.mjs?v=a387dea3d0fa';
 import { observeDemoReveals } from './demo-reveal.mjs?v=74b6932daa6c';
 import { initFlowAtlas } from './flow-atlas-demo.mjs?v=9047ae5bdf63';
 
@@ -837,47 +837,66 @@ if (nav) {
   }
 }
 
-// On touch or narrow mobile viewports, scrub each plate's light and scale through the reading band.
+// On touch or narrow mobile viewports, smoothly damp each plate's light and scale through the reading band.
 const editorialPlates = [...document.querySelectorAll('[data-editorial-plate]')];
 const scrollSpotlight = matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)');
 if (editorialPlates.length && 'IntersectionObserver' in window) {
   const visiblePlates = new Set();
-  const paintedFocus = new WeakMap();
+  const focusState = new WeakMap();
   let plateFrame = 0;
+  let lastFrameTime = 0;
   const resetPlate = plate => {
-    if (paintedFocus.has(plate)) {
-      plate.style.removeProperty('--plate-focus');
-      paintedFocus.delete(plate);
-    }
-    plate.classList.remove('is-plate-lit');
+    focusState.delete(plate);
+    plate.style.removeProperty('--plate-focus');
   };
-  const updatePlateSpotlight = () => {
+  const targetFocusFor = plate => {
+    const box = plate.getBoundingClientRect();
+    const center = (box.top + box.bottom) / 2;
+    const focalY = innerHeight * 0.44;
+    const plateau = innerHeight * 0.06;
+    const falloff = Math.max(1, innerHeight * 0.46);
+    const distance = Math.abs(center - focalY);
+    const raw = Math.max(0, Math.min(1, 1 - Math.max(0, distance - plateau) / falloff));
+    return raw * raw * (3 - 2 * raw);
+  };
+  const stepPlateSpotlight = (now, immediate = false) => {
     plateFrame = 0;
     const enabled = scrollSpotlight.matches && !document.hidden && !motionPaused() && document.documentElement.dataset.motion !== 'off';
     if (!enabled) {
       editorialPlates.forEach(resetPlate);
       return;
     }
-    const focalY = innerHeight * 0.42;
-    const plateau = innerHeight * 0.08;
-    const falloff = Math.max(1, innerHeight * 0.30);
+    const elapsed = lastFrameTime ? Math.min(Math.max(0, now - lastFrameTime), 64) : 16;
+    lastFrameTime = now;
+    const blend = immediate ? 1 : 1 - Math.exp(-elapsed / 140);
+    let settling = false;
     for (const plate of visiblePlates) {
-      const box = plate.getBoundingClientRect();
-      const center = (box.top + box.bottom) / 2;
-      const distance = Math.abs(center - focalY);
-      const raw = Math.max(0, Math.min(1, 1 - Math.max(0, distance - plateau) / falloff));
-      const focus = raw * raw * (3 - 2 * raw);
-      const formatted = focus.toFixed(3);
-      if (paintedFocus.get(plate) !== formatted) {
+      const target = targetFocusFor(plate);
+      const entry = focusState.get(plate) ?? { current: target, painted: '' };
+      entry.current = immediate ? target : entry.current + (target - entry.current) * blend;
+      if (Math.abs(target - entry.current) < 0.002) entry.current = target;
+      else settling = true;
+      const formatted = entry.current.toFixed(3);
+      if (entry.painted !== formatted) {
         plate.style.setProperty('--plate-focus', formatted);
-        paintedFocus.set(plate, formatted);
+        entry.painted = formatted;
       }
-      plate.classList.toggle('is-plate-lit', focus > 0.45);
+      focusState.set(plate, entry);
     }
+    if (settling) plateFrame = requestAnimationFrame(stepPlateSpotlight);
+    else lastFrameTime = 0;
   };
-  const schedulePlateSpotlight = () => {
+  const schedulePlateSpotlight = (immediate = false) => {
+    if (immediate) {
+      cancelAnimationFrame(plateFrame);
+      plateFrame = 0;
+      lastFrameTime = 0;
+      stepPlateSpotlight(performance.now(), true);
+      return;
+    }
     if (!plateFrame && (visiblePlates.size || !scrollSpotlight.matches)) {
-      plateFrame = requestAnimationFrame(updatePlateSpotlight);
+      lastFrameTime = performance.now();
+      plateFrame = requestAnimationFrame(stepPlateSpotlight);
     }
   };
   const observer = new IntersectionObserver(entries => {
@@ -890,19 +909,13 @@ if (editorialPlates.length && 'IntersectionObserver' in window) {
       }
     }
     schedulePlateSpotlight();
-  }, { rootMargin: '80px 0px' });
+  }, { rootMargin: '120px 0px' });
   editorialPlates.forEach(plate => observer.observe(plate));
-  addEventListener('scroll', schedulePlateSpotlight, { passive: true });
-  addEventListener('resize', schedulePlateSpotlight, { passive: true });
-  scrollSpotlight.addEventListener?.('change', () => {
-    if (!plateFrame) plateFrame = requestAnimationFrame(updatePlateSpotlight);
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (!plateFrame) plateFrame = requestAnimationFrame(updatePlateSpotlight);
-  });
-  document.addEventListener('portfolio:motionchange', () => {
-    if (!plateFrame) plateFrame = requestAnimationFrame(updatePlateSpotlight);
-  });
+  addEventListener('scroll', () => schedulePlateSpotlight(), { passive: true });
+  addEventListener('resize', () => schedulePlateSpotlight(true), { passive: true });
+  scrollSpotlight.addEventListener?.('change', () => schedulePlateSpotlight(true));
+  document.addEventListener('visibilitychange', () => schedulePlateSpotlight(true));
+  document.addEventListener('portfolio:motionchange', () => schedulePlateSpotlight(true));
 }
 
 // Preserve the marquee's position while it is offscreen or the tab is hidden.

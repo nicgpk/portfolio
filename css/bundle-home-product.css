@@ -20,21 +20,36 @@
 
 /* Homepage content paints immediately, even if enhancement scripts fail. */
 @media screen {
-  /* The wave follows the hero and reel height, fading behind the first demo. */
-  .work-atmosphere-track {position:absolute;inset:0 0 -65%;z-index:-1;pointer-events:none;}
+  /* Mineral & Stone quiet whisper sphere + ultra-soft feathered dot grid behind the hero. */
+  .work-atmosphere-track {position:absolute;inset:0 0 auto;height:clamp(740px,80vh,900px);z-index:-1;pointer-events:none;}
   .hero-work-surface .glass-atmosphere {
-    background:var(--ds-effect-case-atmosphere-background);
-    mask-image:var(--ds-effect-case-atmosphere-mask-image);
+    background:var(--ds-effect-mineral-sphere-backdrop);
+    mask-image:var(--ds-effect-hero-atmosphere-mask-image);
+    -webkit-mask-image:var(--ds-effect-hero-atmosphere-mask-image);
   }
-  .hero-work-surface .glass-atmosphere .paper-wave {height:100%;bottom:0;}
-  /* Keep the still beneath the canvas so initialization and recovery share a backdrop. */
-  .hero-work-surface .paper-wave.hero-wave {opacity:.72;transition:none;}
-  .hero-wave::before {content:'';position:absolute;inset:0;background:url('../images/home-wave-poster.webp') center/100% 100% no-repeat;}
+  .hero-work-surface .glass-atmosphere::after {
+    background:var(--ds-effect-quiet-dot-grid);
+    mask-image:var(--ds-effect-quiet-grid-mask);
+    -webkit-mask-image:var(--ds-effect-quiet-grid-mask);
+  }
+  .hero-work-surface .glass-atmosphere .paper-wave {inset:-20% 0 20%;height:auto;filter:blur(18px);}
+  .hero-work-surface .paper-wave.hero-wave {opacity:.60;transition:none;}
+  .hero-wave::before {content:none;}
+}
+@media screen and (max-width:960px) and (min-width:768px) {
+  .work-atmosphere-track {height:clamp(560px,72vw,720px);}
+  .hero-work-surface .glass-atmosphere .paper-wave {inset:-16% 0 16%;filter:blur(14px);}
 }
 @media screen and (max-width:767px) {
-  .hero-work-surface .paper-wave.hero-wave {opacity:.84;}
-  .hero-wave::before {background-image:url('../images/home-wave-mobile.webp?v=662903390a81');}
-  .hero-work-surface .glass-atmosphere::after {background:var(--ds-effect-work-atmosphere-mobile);}
+  .work-atmosphere-track {height:clamp(620px,76vh,760px);}
+  .hero-work-surface .glass-atmosphere .paper-wave {inset:0 auto 0 50%;width:max(100%,480px);height:100%;transform:translateX(-50%);filter:blur(18px);}
+  .hero-work-surface .paper-wave.hero-wave {opacity:.78;}
+  .hero-wave::before {content:none;}
+  .hero-work-surface .glass-atmosphere::after {
+    background:var(--ds-effect-quiet-dot-grid);
+    mask-image:var(--ds-effect-quiet-grid-mask);
+    -webkit-mask-image:var(--ds-effect-quiet-grid-mask);
+  }
 }
 @media screen {
   html[data-motion=on] body[data-instant-content] :is([data-glass-enter],.work-feature) {opacity:1;}
@@ -284,20 +299,17 @@ html[data-motion=off] .folio .process-list > li {transition:none;}
   }
   @media (hover: none), (pointer: coarse), (max-width: 767px) {
     html:not([data-motion="off"]) .editorial-plate-link.is-plate-visible > img {
-      transform: scale(calc(1 + .038 * var(--plate-focus, 0)));
+      transform: scale(calc(1 + .024 * var(--plate-focus, 0)));
       transition: none;
+      will-change: transform, opacity;
     }
     html:not([data-motion="off"]) .editorial-plate-link.is-plate-visible .editorial-plate-lit {
       opacity: var(--plate-focus, 0);
       transition: none;
     }
-    html:not([data-motion="off"]) .editorial-plate-link.is-plate-visible.is-plate-lit {
-      border-color: var(--tone-control);
-      box-shadow: var(--ds-effect-demo-glass-shadow);
-    }
     html:not([data-motion="off"]) .editorial-plate-link:active > img {
-      transform: scale(.985);
-      transition: transform var(--ds-duration-120) var(--ds-ease-out-expo);
+      transform: scale(.99);
+      transition: transform var(--ds-duration-160) var(--ds-ease-out-expo);
     }
     html:not([data-motion="off"]) .editorial-plate-link:active .editorial-plate-lit {
       opacity: 1;
@@ -342,8 +354,8 @@ html[data-motion=off] .folio .process-list > li {transition:none;}
 .film-section .film-intro {font-size:var(--ds-portfolio-body-size);line-height:var(--ds-portfolio-body-leading);max-width:none;margin:0 0 var(--ds-space-32);color:var(--glass-muted);text-wrap:pretty;}
 .film-carousel {min-width:0;}
 .film-track {position:relative;display:flex;gap:var(--ds-space-24);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--glass-control-line) transparent;padding:var(--ds-space-4) 0 var(--ds-space-16);}
-/* Match the employer reel's transparent edges, including over the footer atmosphere. */
-.film-track {mask-image:var(--ds-effect-film-track-mask-image);-webkit-mask-image:var(--ds-effect-film-track-mask-image);mask-size:100% 100%;mask-repeat:no-repeat;mask-mode:alpha;}
+/* Gently feather only the outer edges of the poster track so all visible posters stay crisp. */
+.film-track {mask-image:var(--ds-effect-film-poster-mask-image);-webkit-mask-image:var(--ds-effect-film-poster-mask-image);mask-size:100% 100%;mask-repeat:no-repeat;mask-mode:alpha;}
 .film-track:focus-visible {outline:none;}
 .film-carousel:has(.film-track:focus-visible) {outline:var(--ds-focus-width) solid var(--glass-focus);outline-offset:var(--ds-focus-offset);}
 .film-card {box-sizing:border-box;display:flex;align-items:center;flex:0 0 calc((100% - 48px)/3);min-width:0;margin:0;padding:var(--ds-space-8);border:var(--ds-border-thin) solid var(--glass-line);border-radius:var(--ds-radius-panel);background:var(--glass-raised);scroll-snap-align:start;}

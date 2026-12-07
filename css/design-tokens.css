@@ -640,6 +640,7 @@
   --ds-effect-work-feature-before-background: linear-gradient(115deg,transparent 25%,#ffffff0d 39%,#ffffff44 48%,#ffffff22 52%,transparent 66%);
   --ds-effect-work-feature-before-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   --ds-effect-film-track-mask-image: linear-gradient(to right,transparent 0%,rgba(0,0,0,.2) 8%,rgba(0,0,0,.7) 16%,#000 24%,#000 76%,rgba(0,0,0,.7) 84%,rgba(0,0,0,.2) 92%,transparent 100%);
+  --ds-effect-film-poster-mask-image: linear-gradient(to right,transparent 0%,rgba(0,0,0,.55) 3%,#000 7%,#000 93%,rgba(0,0,0,.55) 97%,transparent 100%);
   --ds-effect-glass-demo-stage-background: radial-gradient(ellipse at 15% 10%,#dbe6ed 0%,#8dabc0 42%,#31465a 100%);
   --ds-effect-glass-feature--rate-glass-demo-stage-background: radial-gradient(ellipse at 85% 10%,#e4e7eb 0%,#a1b4c4 45%,#3e495b 100%);
   --ds-effect-glass-feature--deploy-glass-demo-stage-background: radial-gradient(ellipse at 20% 90%,#d6e6ec 0%,#8ca5b9 44%,#344451 100%);
@@ -658,6 +659,10 @@
   --ds-effect-glass-hero-product-before-background: linear-gradient(115deg,#bdbdbd55 5%,#eeeeeeaa 22%,#a0a0a014 38%,#ffffff66 55%,#a0a0a022 70%,#eeeeeeaa 88%);
   --ds-effect-glass-atmosphere-background-variant-4: radial-gradient(ellipse 95% 900px at 24% 38%,#204a7e77,transparent 72%),radial-gradient(ellipse 70% 600px at 85% 45%,#cec8bb29,transparent 75%);
   --ds-effect-glass-atmosphere-mask-image-variant-2: linear-gradient(#000 0%,#000 65%,transparent 100%);
+  --ds-effect-hero-atmosphere-mask-image: linear-gradient(#000 0%,#000 18%,rgba(0,0,0,.52) 44%,rgba(0,0,0,.16) 70%,rgba(0,0,0,.03) 88%,transparent 100%);
+  --ds-effect-mineral-sphere-backdrop: radial-gradient(ellipse 68% 58% at 36% 18%,rgba(45,100,94,.40) 0%,rgba(45,100,94,.12) 48%,transparent 78%),radial-gradient(ellipse 56% 48% at 66% 14%,rgba(203,193,178,.16) 0%,rgba(203,193,178,.04) 45%,transparent 76%);
+  --ds-effect-quiet-dot-grid: radial-gradient(circle,rgba(220,214,204,.095) .95px,transparent 1.35px) 0 0 / 22px 22px;
+  --ds-effect-quiet-grid-mask: radial-gradient(ellipse 88% 76% at 50% 18%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.38) 38%,rgba(0,0,0,.10) 64%,rgba(0,0,0,.02) 82%,transparent 98%);
   --ds-effect-glass-atmosphere-after-background: linear-gradient(180deg,#0a0a0a55,transparent 55%,#0a0a0a44);
   --ds-effect-footer-atmosphere-mask-image: linear-gradient(transparent,#000 35%,#000 75%,transparent);
   --ds-effect-page-mid-atmosphere-background: linear-gradient(145deg,transparent 16%,#cec8bb12 32%,#204a7e55 48%,transparent 69%),radial-gradient(ellipse 65% 90% at 88% 35%,#204a7e44,transparent 70%);
