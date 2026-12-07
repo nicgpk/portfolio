@@ -1,6 +1,6 @@
 // Paper Shaders 0.0.81, Apache-2.0. Vendored locally; no runtime third-party requests.
 import {getShaderColorFromString} from './vendor/paper/get-shader-color-from-string.js?v=5b4a27c2ff33';
-import {createWorkerWave} from './wave-worker-host.mjs?v=4d519e8e183b';
+import {createWorkerWave} from './wave-worker-host.mjs?v=781935f444d6';
 const hosts=document.querySelectorAll('[data-paper-wave]');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const compact=matchMedia('(max-width:767px)');
@@ -37,16 +37,16 @@ for(const host of hosts) {
    u_fit:0,u_originX:.5,u_originY:.5,u_worldWidth:0,u_worldHeight:0,
   });
   const mainWave=async(frame=initialFrame)=>{
-   const [{ShaderMount},{grainGradientFragmentShader},{getShaderNoiseTexture},{cacheWaveNoise}]=await Promise.all([
+   const [{ShaderMount},{sphereFragmentShader},{getShaderNoiseTexture},{cacheWaveNoise}]=await Promise.all([
     import('./vendor/paper/shader-mount.js?v=e20176f5b0d3'),
-    import('./vendor/paper/shaders/grain-gradient.js?v=04bc77846c4f'),
+    import('./sphere-shader.mjs?v=39d09f74996a'),
     import('./vendor/paper/get-shader-noise-texture.js?v=d0d1b0de0a4f'),
     import('./wave-noise-cache.mjs?v=0af8ec7a553f'),
    ]);
    const noise=await sharedNoise(getShaderNoiseTexture);
-   const result=new ShaderMount(host,grainGradientFragmentShader,{...uniforms(),u_noiseTexture:noise},
+   const result=new ShaderMount(host,sphereFragmentShader,{...uniforms(),u_noiseTexture:noise},
     {alpha:true,antialias:false,powerPreference:'low-power'},reduced.matches?0:speed,frame,1,pixelBudget());
-   cacheWaveNoise(result,grainGradientFragmentShader);
+   cacheWaveNoise(result,sphereFragmentShader);
    host.dataset.waveRenderer='main';
    return result;
   };

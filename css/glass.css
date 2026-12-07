@@ -666,7 +666,7 @@ html[data-motion=on] [data-section-rise].is-risen {opacity:1;transform:none;tran
 @media screen {
   .case-refined .case-atmosphere .case-wave {inset:-16% 0 16%;height:auto;opacity:.58;filter:blur(18px);transition:none;}
   :is(.case-wave,.footer-wave)::before {content:none;}
-  :is(.hero-wave,.case-wave,.footer-wave) > canvas {z-index:0;opacity:0;transition:opacity var(--ds-duration-600-variant-2) var(--glass-ease);}
+  :is(.hero-wave,.case-wave,.footer-wave) > canvas {z-index:0;opacity:0;transition:opacity var(--ds-duration-220-variant-2) var(--glass-ease);}
   :is(.hero-wave,.case-wave,.footer-wave).is-wave-ready > canvas {opacity:1;}
   .folio .footer-atmosphere {inset:-300px calc((100% - 100vw)/2) 0;width:auto;height:auto;background:var(--ds-effect-mineral-sphere-backdrop);mask-image:var(--ds-effect-footer-atmosphere-mask-image);-webkit-mask-image:var(--ds-effect-footer-atmosphere-mask-image);}
   .folio .footer-atmosphere .footer-wave {inset:0;height:100%;opacity:.46;filter:blur(20px);transition:none;}

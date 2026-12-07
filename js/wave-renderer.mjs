@@ -1,6 +1,6 @@
 import { createProgram } from './vendor/paper/create-program.js?v=a876f9fa3017';
 import { vertexShaderSource } from './vendor/paper/vertex-shader.js?v=cd9856f2e071';
-import { grainGradientFragmentShader } from './vendor/paper/shaders/grain-gradient.js?v=04bc77846c4f';
+import { sphereFragmentShader } from './sphere-shader.mjs?v=39d09f74996a';
 import { waveFragmentShader } from './wave-shader.mjs?v=e022c55e4682';
 import { cacheWaveNoise } from './wave-noise-cache.mjs?v=0af8ec7a553f';
 
@@ -28,8 +28,8 @@ export class WaveRenderer {
     if (!this.gl) throw new Error('Wave WebGL2 context is unavailable');
     try {
       const gl = this.gl;
-      const fragmentSource = uniforms?.u_shape && uniforms.u_shape !== 1
-        ? grainGradientFragmentShader
+      const fragmentSource = uniforms?.u_shape === 7
+        ? sphereFragmentShader
         : waveFragmentShader;
       this.program = createProgram(gl, vertexShaderSource, fragmentSource);
       if (!this.program) throw new Error('Wave shader compilation failed');

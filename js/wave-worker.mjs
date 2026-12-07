@@ -1,4 +1,4 @@
-import { WaveRenderer } from './wave-renderer.mjs?v=50e1041dd336';
+import { WaveRenderer } from './wave-renderer.mjs?v=1a5aa0e6ef22';
 import { noiseSrc } from './vendor/paper/get-shader-noise-texture.js?v=d0d1b0de0a4f';
 
 export async function loadNoiseBitmap() {
