@@ -2,7 +2,7 @@ import { createProgram } from './vendor/paper/create-program.js?v=a876f9fa3017';
 import { vertexShaderSource } from './vendor/paper/vertex-shader.js?v=cd9856f2e071';
 import { sphereFragmentShader } from './sphere-shader.mjs?v=39d09f74996a';
 import { waveFragmentShader } from './wave-shader.mjs?v=e022c55e4682';
-import { cacheWaveNoise } from './wave-noise-cache.mjs?v=0af8ec7a553f';
+import { cacheWaveNoise } from './wave-noise-cache.mjs?v=8b39768a6fb5';
 
 const isTexture = value => value && typeof value === 'object'
   && !Array.isArray(value) && Number.isFinite(value.width) && Number.isFinite(value.height);
@@ -31,18 +31,48 @@ export class WaveRenderer {
       const fragmentSource = uniforms?.u_shape === 7
         ? sphereFragmentShader
         : waveFragmentShader;
-      this.program = createProgram(gl, vertexShaderSource, fragmentSource);
-      if (!this.program) throw new Error('Wave shader compilation failed');
       this.positionBuffer = gl.createBuffer();
       if (!this.positionBuffer) throw new Error('Wave position buffer allocation failed');
+      const uploadNoiseTexture = image => {
+        if (!image.width || !image.height) throw new Error('Wave noise bitmap is empty');
+        const old = this.textures.get('u_noiseTexture');
+        if (old) gl.deleteTexture(old);
+        if (!this.textureUnitMap.has('u_noiseTexture')) this.textureUnitMap.set('u_noiseTexture', this.textureUnitMap.size);
+        const unit = this.textureUnitMap.get('u_noiseTexture');
+        const texture = gl.createTexture();
+        if (!texture) throw new Error('Wave noise texture allocation failed');
+        this.textures.set('u_noiseTexture', texture);
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        if (gl.getError() !== gl.NO_ERROR) throw new Error('Wave noise texture upload failed');
+        return unit;
+      };
+      const initOriginalProgram = () => {
+        const program = createProgram(gl, vertexShaderSource, fragmentSource);
+        if (!program) throw new Error('Wave shader compilation failed');
+        return program;
+      };
+      let cached = false;
+      if (isTexture(this.providedUniforms.u_noiseTexture) && gl.getExtension('EXT_color_buffer_float')) {
+        uploadNoiseTexture(this.providedUniforms.u_noiseTexture);
+        cached = cacheWaveNoise(this, fragmentSource, { buildOriginal: initOriginalProgram });
+      }
+      if (!cached) {
+        this.program = initOriginalProgram();
+        this.setupUniforms();
+        this.setUniformValues(this.providedUniforms);
+        if (!isTexture(this.providedUniforms.u_noiseTexture)) cacheWaveNoise(this, fragmentSource);
+      }
       gl.bindBuffer(gl.ARRAY_BUFFER, this.positionBuffer);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
       const position = gl.getAttribLocation(this.program, 'a_position');
       gl.enableVertexAttribArray(position);
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-      this.setupUniforms();
-      this.setUniformValues(this.providedUniforms);
-      cacheWaveNoise(this, fragmentSource);
     } catch (error) {
       this.dispose();
       throw error;

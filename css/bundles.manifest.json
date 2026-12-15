@@ -24,14 +24,14 @@
     },
     "home-product": {
       "file": "css/bundle-home-product.css",
-      "href": "css/bundle-home-product.css?v=6021450823ba",
+      "href": "css/bundle-home-product.css?v=7d01dc18d02f",
       "sources": [
         "css/work-index.css",
         "css/product-surfaces.css",
         "css/two-tone.css",
         "css/demo-motion.css"
       ],
-      "bytes": 58085
+      "bytes": 58077
     },
     "case-layout": {
       "file": "css/bundle-case-layout.css",
@@ -127,17 +127,17 @@
     }
   },
   "shared": {
-    "glass": "css/glass.css?v=264acd12fc54",
-    "paper-wave": "js/paper-wave.mjs?v=193899fa74b0",
-    "glass-demos": "js/glass-demos.mjs?v=4c24811c9867"
+    "glass": "css/glass.css?v=e26e2210ffe4",
+    "paper-wave": "js/paper-wave.mjs?v=812e34734293",
+    "glass-demos": "js/glass-demos.mjs?v=5820e8ab5b5f"
   },
   "routes": {
     "index.html": {
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-home-layout.css?v=cef072dfdf52",
-        "css/glass.css?v=264acd12fc54",
-        "css/bundle-home-product.css?v=6021450823ba"
+        "css/glass.css?v=e26e2210ffe4",
+        "css/bundle-home-product.css?v=7d01dc18d02f"
       ],
       "count": 4
     },
@@ -145,7 +145,7 @@
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
-        "css/glass.css?v=264acd12fc54",
+        "css/glass.css?v=e26e2210ffe4",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-flow-atlas-product.css?v=2b44b155a4ab"
       ],
@@ -155,7 +155,7 @@
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
-        "css/glass.css?v=264acd12fc54",
+        "css/glass.css?v=e26e2210ffe4",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-growth-product.css?v=31fe9b719a83"
       ],
@@ -165,7 +165,7 @@
       "stylesheets": [
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
-        "css/glass.css?v=264acd12fc54",
+        "css/glass.css?v=e26e2210ffe4",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-discount-product.css?v=6cb9e7e7df27"
       ],
@@ -176,7 +176,7 @@
         "css/bundle-shared-base.css?v=fab5ab914b6e",
         "css/bundle-case-layout.css?v=30a88338f471",
         "css/bundle-developer-concepts.css?v=e0b002f0816b",
-        "css/glass.css?v=264acd12fc54",
+        "css/glass.css?v=e26e2210ffe4",
         "css/bundle-case-product.css?v=66cffaf13d24",
         "css/bundle-developer-product.css?v=861de4671820"
       ],
@@ -185,7 +185,7 @@
     "resume.html": {
       "stylesheets": [
         "css/bundle-resume-layout.css?v=55fff7a641e5",
-        "css/glass.css?v=264acd12fc54"
+        "css/glass.css?v=e26e2210ffe4"
       ],
       "count": 2
     }
@@ -197,26 +197,26 @@
     "js/vendor/paper/shader-utils.js": "js/vendor/paper/shader-utils.js?v=26ba187ff4b0",
     "js/sphere-shader.mjs": "js/sphere-shader.mjs?v=39d09f74996a",
     "js/wave-shader.mjs": "js/wave-shader.mjs?v=e022c55e4682",
-    "js/wave-noise-cache.mjs": "js/wave-noise-cache.mjs?v=0af8ec7a553f",
-    "js/wave-renderer.mjs": "js/wave-renderer.mjs?v=1a5aa0e6ef22",
+    "js/wave-noise-cache.mjs": "js/wave-noise-cache.mjs?v=8b39768a6fb5",
+    "js/wave-renderer.mjs": "js/wave-renderer.mjs?v=3cc52cbb60c7",
     "js/vendor/paper/get-shader-noise-texture.js": "js/vendor/paper/get-shader-noise-texture.js?v=d0d1b0de0a4f",
-    "js/wave-worker.mjs": "js/wave-worker.mjs?v=4a631b0e4d08",
-    "js/wave-worker-host.mjs": "js/wave-worker-host.mjs?v=781935f444d6",
+    "js/wave-worker.mjs": "js/wave-worker.mjs?v=16d746dfb33f",
+    "js/wave-worker-host.mjs": "js/wave-worker-host.mjs?v=4971c1d1f878",
     "js/vendor/paper/shader-mount.js": "js/vendor/paper/shader-mount.js?v=e20176f5b0d3",
-    "js/paper-wave.mjs": "js/paper-wave.mjs?v=193899fa74b0"
+    "js/paper-wave.mjs": "js/paper-wave.mjs?v=812e34734293"
   },
   "demoModules": {
-    "js/calculations.mjs": "js/calculations.mjs?v=a0235d2fae86",
     "js/kinetics.mjs": "js/kinetics.mjs?v=2178cec3bf8c",
     "js/interaction-motion.mjs": "js/interaction-motion.mjs?v=38b6b647ccc1",
+    "js/demo-reveal.mjs": "js/demo-reveal.mjs?v=1214637cf04c",
     "js/demo-controls.mjs": "js/demo-controls.mjs?v=07eb76a3c986",
-    "js/demo-reveal.mjs": "js/demo-reveal.mjs?v=74b6932daa6c",
-    "js/demo-scenes.mjs": "js/demo-scenes.mjs?v=74dbb2792744",
-    "js/section-reveals.mjs": "js/section-reveals.mjs?v=a387dea3d0fa",
-    "js/flow-atlas-demo.mjs": "js/flow-atlas-demo.mjs?v=9047ae5bdf63",
+    "js/demo-scenes.mjs": "js/demo-scenes.mjs?v=1d8428393ad9",
+    "js/section-reveals.mjs": "js/section-reveals.mjs?v=23aa4cdb8b36",
+    "js/calculations.mjs": "js/calculations.mjs?v=a0235d2fae86",
     "js/vendor/d3-shape-3.2.0.mjs": "js/vendor/d3-shape-3.2.0.mjs?v=3fc80db901d4",
     "js/deployment-topology.mjs": "js/deployment-topology.mjs?v=7436a15ee80b",
-    "js/glass-demos.mjs": "js/glass-demos.mjs?v=4c24811c9867",
+    "js/flow-atlas-demo.mjs": "js/flow-atlas-demo.mjs?v=9047ae5bdf63",
+    "js/glass-demos.mjs": "js/glass-demos.mjs?v=5820e8ab5b5f",
     "js/form-validation.mjs": "js/form-validation.mjs?v=8392fafdc2a6",
     "js/interface-icons.mjs": "js/interface-icons.mjs?v=f961f8003e9e",
     "js/evidence-motion.mjs": "js/evidence-motion.mjs?v=a13d7fb58763",

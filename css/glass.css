@@ -455,27 +455,27 @@
   .glass-demo-caption > p {font-size:var(--ds-text-11);}
   .glass-atmosphere i {top:60px;left:-50%;width:170%;height:700px;}
   .glass-atmosphere i:nth-child(2) {top:420px;left:0;width:150%;height:850px;}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu .nav-identity {display:none;}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu .nav-identity small {display:none;}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu .nav-end > .nav-contact {display:none;}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu .nav-menu-toggle {display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-8);background:transparent;border:0;border-radius:var(--ds-radius-pill);min-height:var(--ds-size-44);min-width:76px;padding:var(--ds-space-8);color:var(--glass-ink);font:var(--ds-weight-medium) var(--ds-text-14)/var(--ds-leading-1-5) var(--body);cursor:pointer;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) .nav-identity {display:none;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) .nav-identity small {display:none;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) .nav-end > .nav-contact {display:none;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) .nav-menu-toggle {display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-8);background:transparent;border:0;border-radius:var(--ds-radius-pill);min-height:var(--ds-size-44);min-width:76px;padding:var(--ds-space-8);color:var(--glass-ink);font:var(--ds-weight-medium) var(--ds-text-14)/var(--ds-leading-1-5) var(--body);cursor:pointer;}
   .nav-menu-toggle .ui-icon {width:var(--ds-size-18);height:var(--ds-size-18);transition:transform var(--ds-duration-200) var(--glass-ease);}
   .nav-menu-toggle[aria-expanded=true] .ui-icon {transform:rotate(180deg);}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu nav {
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav {
     display:flex;position:absolute;top:calc(100% + 10px);left:0;right:0;
     flex-direction:column;align-items:stretch;gap:var(--ds-space-4);padding:var(--ds-space-12);
     background:var(--ds-color-site-nav-nav-has-menu-background);border-radius:var(--ds-radius-card);box-shadow:var(--ds-effect-site-nav-nav-has-menu-box-shadow);
     opacity:0;transform:translateY(-6px);visibility:hidden;pointer-events:none;
   }
-  :is(.folio,.resume-page) .site-nav.nav-has-menu.has-menu-opened nav {
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)).has-menu-opened nav {
     transition:opacity var(--ds-duration-280-variant-2) var(--ds-ease-out-expo),transform var(--ds-duration-280-variant-2) var(--ds-ease-out-expo),visibility 0s var(--ds-duration-280-variant-2);
   }
-  :is(.folio,.resume-page) .site-nav.nav-has-menu.is-menu-open nav {opacity:1;transform:none;visibility:visible;pointer-events:auto;transition-property:opacity,transform;}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu nav a {justify-content:flex-start;min-height:var(--ds-size-48);padding:var(--ds-space-10) var(--ds-page-gutter-compact);border-radius:var(--ds-radius-control);}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu nav a:hover,:is(.folio,.resume-page) .site-nav.nav-has-menu nav a[aria-current] {background:var(--ds-color-site-nav-nav-has-menu-hover-background);}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu nav a.nav-menu-contact {display:flex;color:var(--glass-ink);}
-  .nav-has-menu nav a.nav-menu-contact .ui-icon {width:var(--ds-size-18);height:var(--ds-size-18);}
-  .nav-has-menu .nav-motion-indicator {display:none;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)).is-menu-open nav {opacity:1;transform:none;visibility:visible;pointer-events:auto;transition-property:opacity,transform;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a {justify-content:flex-start;min-height:var(--ds-size-48);padding:var(--ds-space-10) var(--ds-page-gutter-compact);border-radius:var(--ds-radius-control);}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a:hover,:is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a[aria-current] {background:var(--ds-color-site-nav-nav-has-menu-hover-background);}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a.nav-menu-contact {display:flex;color:var(--glass-ink);}
+  :is(.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a.nav-menu-contact .ui-icon {width:var(--ds-size-18);height:var(--ds-size-18);}
+  :is(.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) .nav-motion-indicator {display:none;}
 }
 @media screen and (max-width:360px) {
   :is(.folio,.resume-page) .site-nav {padding-inline:var(--ds-space-8);gap:var(--ds-space-4);}
@@ -556,7 +556,8 @@ html[data-motion=on] [data-section-rise].is-risen {opacity:1;transform:none;tran
   .folio .footer-bottom {border-top-color:transparent;}
 }
 @media screen and (max-width:767px) {
-  :is(.folio,.resume-page) .site-nav {transition:none;border-radius:var(--ds-radius-pill);}
+  :is(.folio,.resume-page) .site-nav {transition:none;border-radius:var(--ds-radius-pill);width:calc(100% - var(--ds-size-24));max-width:none;height:auto;min-height:var(--ds-size-60);padding:var(--ds-space-8) var(--ds-space-10);gap:var(--ds-space-8);}
+  :is(.folio,.resume-page) .site-nav .wordmark {min-width:var(--ds-size-44);min-height:var(--ds-size-44);}
   :is(.folio,.resume-page) .site-nav::before {border-radius:var(--ds-radius-pill);transform:scale(.985);transition:opacity var(--ds-duration-360) var(--ds-ease-out-expo),transform var(--ds-duration-360) var(--ds-ease-out-expo);}
   :is(.folio,.resume-page) .site-nav.nav-is-scrolled::before {transform:scale(1);}
   :is(.folio,.resume-page) .site-nav.nav-is-scrolled {width:calc(100% - var(--ds-size-24));max-width:none;min-height:var(--ds-size-60);padding:var(--ds-space-8) var(--ds-space-10);gap:var(--ds-space-8);}
@@ -612,8 +613,12 @@ html[data-motion=on] [data-section-rise].is-risen {opacity:1;transform:none;tran
 @media screen and (max-width:767px) {
   :is(.folio,.resume-page) .site-nav.nav-is-scrolled {min-height:var(--ds-size-60);padding:var(--ds-space-8) var(--ds-space-10);gap:var(--ds-space-8);}
   :is(.folio,.resume-page) .site-nav.nav-is-scrolled .wordmark {min-width:var(--ds-size-44);min-height:var(--ds-size-44);}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu nav a {padding:var(--ds-space-12) var(--ds-space-18);}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a {padding:var(--ds-space-12) var(--ds-space-18);}
 }
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) :is(.folio,.resume-page) .site-nav {animation:site-nav-arrive var(--ds-duration-420) var(--ds-ease-out-expo) backwards;}
+}
+@keyframes site-nav-arrive {from{opacity:.5;transform:translateX(-50%) translateY(-8px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
 @media (prefers-reduced-motion:reduce) {.glass-hero-product::before {animation:none!important;}}
 /* Shared spacing pass for the portfolio's working concept interfaces. */
 @media screen {
@@ -675,9 +680,10 @@ html[data-motion=on] [data-section-rise].is-risen {opacity:1;transform:none;tran
 }
 @media screen and (max-width:767px) {
   :is(.case-wave,.footer-wave)::before {content:none;}
-  .case-refined .case-atmosphere .case-wave {inset:-16% auto 16% 50%;width:max(100%,480px);height:auto;opacity:.74;filter:blur(18px);transform:translateX(-50%);}
+  .case-refined .case-atmosphere .case-wave {inset:-16% auto 16% 50%;width:max(100%,480px);height:auto;opacity:.74;filter:none;transform:translateX(-50%);}
   .folio .footer-atmosphere {top:-160px;}
-  .folio .footer-atmosphere .footer-wave,.folio .footer-atmosphere .footer-wave.is-wave-ready {inset:0 auto 0 50%;width:max(100%,480px);height:100%;opacity:.58;filter:blur(18px);transform:translateX(-50%);}
+  .folio .footer-atmosphere .footer-wave,.folio .footer-atmosphere .footer-wave.is-wave-ready {inset:0 auto 0 50%;width:max(100%,480px);height:100%;opacity:.58;filter:none;transform:translateX(-50%);}
+  :is(.hero-wave,.case-wave,.footer-wave) > canvas {inset:0 auto auto 0;width:25%;height:25%;contain:none;transform:scale(4);transform-origin:0 0;filter:blur(4.5px);}
 }
 @media (prefers-reduced-motion:reduce) {
   .paper-wave,:is(.hero-wave,.case-wave,.footer-wave) > canvas {transition:none;}
@@ -804,7 +810,7 @@ html[data-motion=off] :is(.paper-wave,:is(.hero-wave,.case-wave,.footer-wave) > 
 /* Phone-specific wave framing: keep color in the visible page, not behind the mockup. */
 @media screen and (max-width:767px) {
   .glass-atmosphere {background:var(--ds-effect-mineral-sphere-backdrop);}
-  .glass-atmosphere .paper-wave {inset:0 auto 0 50%;width:max(100%,480px);height:100%;transform:translateX(-50%);filter:blur(18px);}
+  .glass-atmosphere .paper-wave {inset:0 auto 0 50%;width:max(100%,480px);height:100%;transform:translateX(-50%);filter:none;}
   .glass-atmosphere .paper-wave.is-wave-ready {opacity:.78;}
   .page-mid-atmosphere {background:var(--ds-effect-page-mid-atmosphere-background-variant-2);mask-image:var(--ds-effect-page-mid-atmosphere-mask-image-variant-2);-webkit-mask-image:var(--ds-effect-page-mid-atmosphere-mask-image-variant-2);}
   .page-mid-atmosphere .paper-wave {height:min(900px,100%);bottom:auto;filter:blur(6px);}
@@ -984,7 +990,7 @@ html[data-motion=off] :is(.paper-wave,:is(.hero-wave,.case-wave,.footer-wave) > 
   .glass-demo-stage .receipt-promotion,.showcase-art .receipt-promotion {flex:1;padding-block:var(--ds-space-14);align-content:center;}
   .glass-demo-stage .receipt-note,.showcase-art .receipt-note {flex:none;}
   .nav-motion-indicator {display:none!important;}
-  :is(.folio,.resume-page) .site-nav nav a,:is(.folio,.resume-page) .site-nav.nav-has-menu nav a:hover,:is(.folio,.resume-page) .site-nav.nav-has-menu nav a[aria-current] {background:transparent!important;box-shadow:none;border-color:transparent;}
+  :is(.folio,.resume-page) .site-nav nav a,:is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a:hover,:is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) nav a[aria-current] {background:transparent!important;box-shadow:none;border-color:transparent;}
 }
 @media screen and (min-width:960px) {
   .showcase-art > .product-preview,.showcase-art > .cover-deploy,.showcase-art > .rate-receipt {min-height:795px;}
@@ -1088,7 +1094,7 @@ html[data-motion=off] :is(.paper-wave,:is(.hero-wave,.case-wave,.footer-wave) > 
 
 /* Hero stage: the product is a lit glass object that settles flat as it is read. */
 @media screen {
-  .glass-intro-surface {perspective:1800px;perspective-origin:50% 30%;}
+  .glass-intro-surface:has(.glass-hero-product) {perspective:1800px;perspective-origin:50% 30%;}
   .folio .glass-hero-product {isolation:isolate;}
   .hero-workspace {position:relative;overflow:hidden;background:var(--ds-effect-hero-workspace-background);backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);box-shadow:var(--ds-effect-hero-workspace-box-shadow-variant-2);}
   .hero-programs {--hp-gap:16px;--hp-spot:0;position:relative;isolation:isolate;}
@@ -1152,8 +1158,8 @@ html[data-motion=off] :is(.paper-wave,:is(.hero-wave,.case-wave,.footer-wave) > 
   :is(.folio,.resume-page) .site-nav.nav-is-scrolled .nav-social svg {width:var(--ds-size-16);height:var(--ds-size-16);}
 }
 @media screen and (max-width:767px) {
-  :is(.folio,.resume-page) .site-nav.nav-has-menu .nav-end {order:1;margin-left:auto;}
-  :is(.folio,.resume-page) .site-nav.nav-has-menu .nav-menu-toggle {order:2;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) .nav-end {order:1;margin-left:auto;}
+  :is(.folio,.resume-page) :is(.site-nav.nav-has-menu, html[data-js="on"] .site-nav:has(.nav-menu-toggle)) .nav-menu-toggle {order:2;}
   :is(body.folio,body.resume-page) .nav-social a {width:var(--ds-size-36);height:var(--ds-size-36);min-width:var(--ds-size-36);min-height:var(--ds-size-36);max-width:var(--ds-size-36);max-height:var(--ds-size-36);}
   :is(body.folio,body.resume-page) .site-nav .nav-end > .nav-contact {height:var(--ds-size-36);min-height:var(--ds-size-36);}
 }

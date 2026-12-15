@@ -13,6 +13,7 @@ if (track) {
   const copies = [];
   const stops = () => [...cards, ...copies].map(card => Math.min(card.offsetLeft - cards[0].offsetLeft, maxScroll()));
   let loopWidth = 0;
+  let initialized = false;
   let visible = false;
   let hovered = matchMedia('(hover: hover)').matches && track.matches(':hover');
   let touching = false;
@@ -21,6 +22,13 @@ if (track) {
   let previousTime;
   let playhead;
   let lastScrollLeft = track.scrollLeft;
+
+  function ensureInit() {
+    if (initialized) return;
+    initialized = true;
+    new ResizeObserver(updateLoop).observe(track);
+    updateLoop();
+  }
 
   function advance(time) {
     if (previousTime !== undefined) {
@@ -89,6 +97,7 @@ if (track) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
+    ensureInit();
 
     let target;
     if (event.key === 'Home') {
@@ -129,17 +138,25 @@ if (track) {
   track.addEventListener('scroll', () => {
     if (loopWidth && track.scrollLeft !== lastScrollLeft) postponePlayback();
   });
-  track.addEventListener('focus', syncPlayback);
+  track.addEventListener('focus', () => {
+    ensureInit();
+    syncPlayback();
+  });
   track.addEventListener('blur', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
-  reducedMotion.addEventListener('change', updateLoop);
-  coarsePointer.addEventListener?.('change', updateLoop);
-  new MutationObserver(updateLoop).observe(root, {attributeFilter: ['data-motion']});
-  new ResizeObserver(updateLoop).observe(track);
+  const refreshIfInitialized = () => { if (initialized) updateLoop(); };
+  reducedMotion.addEventListener('change', refreshIfInitialized);
+  coarsePointer.addEventListener?.('change', refreshIfInitialized);
+  new MutationObserver(refreshIfInitialized).observe(root, {attributeFilter: ['data-motion']});
+  const approachObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    approachObserver.disconnect();
+    ensureInit();
+  }, {rootMargin: '400px 0px'});
+  approachObserver.observe(track);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible) ensureInit();
     syncPlayback();
   }).observe(track);
-
-  updateLoop();
 }

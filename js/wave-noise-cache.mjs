@@ -17,7 +17,7 @@ export function cachedNoiseSources(fragment) {
   };
 }
 
-export function cacheWaveNoise(mount, fragment) {
+export function cacheWaveNoise(mount, fragment, { buildOriginal } = {}) {
   const gl = mount.gl, sources = cachedNoiseSources(fragment);
   // Unsupported devices keep the exact original renderer.
   if (!sources || !gl.getExtension('EXT_color_buffer_float')) return false;
@@ -37,7 +37,7 @@ export function cacheWaveNoise(mount, fragment) {
     gl.deleteProgram(noiseProgram); gl.deleteProgram(waveProgram);
     return false;
   }
-  const originalProgram = mount.program;
+  let originalProgram = mount.program;
   const originalUniforms = { ...mount.providedUniforms };
   const setUniforms = mount.setUniforms, dispose = mount.dispose;
   // The cached fields use only the coordinate transform and shape branch.
@@ -56,6 +56,7 @@ export function cacheWaveNoise(mount, fragment) {
   };
   const restore = () => {
     active = false; mount.beforeDraw = null;
+    if (!originalProgram && buildOriginal) originalProgram = buildOriginal();
     mount.program = originalProgram;
     mount.providedUniforms.u_noiseTexture = originalUniforms.u_noiseTexture;
     mount.uniformCache = {}; mount.setupUniforms();
@@ -120,7 +121,7 @@ export function cacheWaveNoise(mount, fragment) {
     setUniforms(values, render);
   };
   mount.dispose = () => {
-    if (active) { release(); gl.deleteProgram(originalProgram); active = false; }
+    if (active) { release(); if (originalProgram) gl.deleteProgram(originalProgram); active = false; }
     mount.beforeDraw = null; dispose();
   };
   if (mount.parentElement?.dataset) mount.parentElement.dataset.waveNoiseCache = 'ready';

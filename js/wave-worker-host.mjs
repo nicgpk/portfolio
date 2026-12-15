@@ -203,7 +203,7 @@ export function createWorkerWave(host, options) {
       },
     };
     try {
-      worker = new Worker(new URL('./wave-worker.mjs?v=4a631b0e4d08', import.meta.url), {type: 'module', name: 'portfolio-wave'});
+      worker = new Worker(new URL('./wave-worker.mjs?v=16d746dfb33f', import.meta.url), {type: 'module', name: 'portfolio-wave'});
       worker.addEventListener('error', event => {
         event.preventDefault(); fail(new Error(event.message || 'Wave worker failed.'));
       });

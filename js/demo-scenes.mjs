@@ -1,7 +1,6 @@
 import { motionPaused } from './kinetics.mjs?v=2178cec3bf8c';
 import { animateFeedback, cancelFeedback } from './interaction-motion.mjs?v=38b6b647ccc1';
-import { enhanceDemoControls } from './demo-controls.mjs?v=07eb76a3c986';
-import { observeDemoReveals } from './demo-reveal.mjs?v=74b6932daa6c';
+import { observeDemoReveals } from './demo-reveal.mjs?v=1214637cf04c';
 
 // Finite reading sequences prepare only just outside the viewport. The HTML
 // remains readable without enhancement; interface shells never move.
@@ -136,8 +135,12 @@ export function createScene(root, recipe, allowed = () => !motionPaused() && !do
 
 const roots = [...document.querySelectorAll('.product-surface')].filter(root => !root.parentElement.closest('.product-surface'));
 const scenes = new Map();
+if (roots.length) {
+  import('./demo-controls.mjs?v=07eb76a3c986').then(({ enhanceDemoControls }) => {
+    for (const root of roots) enhanceDemoControls(root);
+  });
+}
 for (const root of roots) {
-  enhanceDemoControls(root);
   root.classList.add('demo-interactive');
   // The live homepage and receipt previews already own their scene timelines.
   if (root.matches('[data-mini-growth],[data-mini-deploy],[data-receipt]')) continue;
