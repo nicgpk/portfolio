@@ -1,5 +1,5 @@
-import { createScene } from './demo-scenes.mjs?v=74dbb2792744';
-import { observeDemoReveals } from './demo-reveal.mjs?v=74b6932daa6c';
+import { createScene } from './demo-scenes.mjs?v=1d8428393ad9';
+import { observeDemoReveals } from './demo-reveal.mjs?v=1214637cf04c';
 
 const ease = 'cubic-bezier(.22,.61,.36,1)';
 const lift = distance => [
@@ -32,8 +32,8 @@ export function sectionRecipe(target, kind) {
           const icon = metric.querySelector?.('.project-metric-icon');
           if (icon) {
             parts.push(part(icon, [
-              { clipPath: 'inset(0 100% 0 0)' },
-              { clipPath: 'inset(0 0 0 0)' },
+              { opacity: 0, transform: 'translateX(-4px)' },
+              { opacity: 1, transform: 'translateX(0)' },
             ], delay + 20, 420));
           }
         });
@@ -51,7 +51,8 @@ export function sectionRecipe(target, kind) {
   }
   if (kind === 'principle') {
     const siblings = [...(target.parentElement?.children || [])];
-    const column = siblings.slice(0, siblings.indexOf(target)).filter(node => node.offsetTop === target.offsetTop).length;
+    const stacked = typeof matchMedia === 'function' && matchMedia('(max-width: 767px)').matches;
+    const column = stacked ? 0 : siblings.slice(0, siblings.indexOf(target)).filter(node => node.offsetTop === target.offsetTop).length;
     const offset = Math.min(column, 2) * 70;
     const rule = target.querySelector('.section-reveal-rule');
     const parts = rule ? [part(rule, [
@@ -70,8 +71,8 @@ export function sectionRecipe(target, kind) {
   }
   if (kind === 'film') {
     return [part(target, [
-      { opacity: .45, clipPath: 'inset(0 0 8% 0 round 0px)' },
-      { opacity: 1, clipPath: 'inset(0 0 0% 0 round 0px)' },
+      { opacity: .45, transform: 'translateY(12px)' },
+      { opacity: 1, transform: 'translateY(0)' },
     ], 0, 600)];
   }
   return [part(target, lift(target.matches('h2,h3') ? 10 : 6), 0, 540)];
@@ -94,6 +95,7 @@ export function createSectionReveal(target, recipe, factory = createScene) {
       else if (!value && entered) scene.takeControl();
     },
     settle() { dismissed = true; scene.takeControl(); },
+    isSettled() { return dismissed || (entered && target.dataset?.sceneState === 'settled'); },
     sync() { scene.sync(); },
   };
 }

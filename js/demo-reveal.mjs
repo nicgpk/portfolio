@@ -18,7 +18,7 @@ export function observeDemoReveals(items) {
   const records = new Map(items.map(item => [item.target, {
     ...item, near: false, approached: false, revealed: false, timer: 0,
   }]));
-  let frame = 0;
+  let frame = 0, observer;
   const cancel = record => { clearTimeout(record.timer); record.timer = 0; };
   const approach = (record, value) => {
     if (record.approached === value) return;
@@ -30,6 +30,14 @@ export function observeDemoReveals(items) {
     if (record.revealed) { record.revealed = false; record.onVisible(false); }
   };
   const check = (record, dwellComplete = false) => {
+    if (record.isSettled?.()) {
+      cancel(record);
+      record.near = false;
+      record.approached = false;
+      record.revealed = false;
+      observer?.unobserve?.(record.target);
+      return;
+    }
     if (record.target.closest('[inert],[aria-hidden="true"]')) {
       exit(record); approach(record, false); return;
     }
@@ -76,7 +84,7 @@ export function observeDemoReveals(items) {
       });
     });
   };
-  const observer = new IntersectionObserver(entries => {
+  observer = new IntersectionObserver(entries => {
     for (const entry of entries) records.get(entry.target).near = entry.isIntersecting;
     schedule();
   }, { rootMargin: '240px 0px', threshold: 0 });

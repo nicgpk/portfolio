@@ -1,10 +1,8 @@
-import { stackDiscounts } from "./calculations.mjs?v=a0235d2fae86";
 import { motionPaused } from "./kinetics.mjs?v=2178cec3bf8c";
 import { animateFeedback } from "./interaction-motion.mjs?v=38b6b647ccc1";
-import "./demo-scenes.mjs?v=74dbb2792744";
-import './section-reveals.mjs?v=a387dea3d0fa';
-import { observeDemoReveals } from './demo-reveal.mjs?v=74b6932daa6c';
-import { initFlowAtlas } from './flow-atlas-demo.mjs?v=9047ae5bdf63';
+import "./demo-scenes.mjs?v=1d8428393ad9";
+import './section-reveals.mjs?v=23aa4cdb8b36';
+import { observeDemoReveals } from './demo-reveal.mjs?v=1214637cf04c';
 
 // Preserve increase semantics while using the shared arrow icon instead of '+'.
 function renderGrowthText(target, text) {
@@ -333,76 +331,84 @@ if (growth) {
   ]);
 }
 
-for (const receipt of document.querySelectorAll('[data-receipt]')) {
-  const input=receipt.querySelector('[data-receipt-rate]');
-  const promos=[...receipt.querySelectorAll('[data-receipt-promo]')];
-  const rows=[...receipt.querySelectorAll('[data-receipt-row]')];
-  const net=receipt.querySelector('[data-receipt-net]');
-  const visual=receipt.querySelector('[data-receipt-visual]');
-  const segments=visual?.querySelectorAll('[data-receipt-seg]') ?? [];
-  const formatter=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
-  const money=n=>formatter.format(n);
-  let receiptReady = false;
-  const update=()=>{
-    const start=input.valueAsNumber;
-    const valid=input.validity.valid&&Number.isFinite(start);
-    input.setAttribute('aria-invalid',String(!valid));
-    if(visual) visual.hidden=!valid||start===0;
-    receipt.querySelector('.receipt-error').textContent=valid?'':'Enter a rate from $0 to $1,000,000, with up to two decimal places.';
-    if(!valid){
-      net.getAnimations().forEach(animation=>animation.cancel());
-      net.textContent='—';
-      receipt.querySelector('[data-receipt-savings]').textContent='Result unavailable';
-      rows.forEach(row=>{row.querySelector('[data-receipt-cut]').textContent='—';row.querySelector('[data-receipt-detail]').textContent='Check the starting rate';});return;
+const receiptRoots = document.querySelectorAll('[data-receipt]');
+if (receiptRoots.length) {
+  import("./calculations.mjs?v=a0235d2fae86").then(({ stackDiscounts }) => {
+    const added = [];
+    for (const receipt of receiptRoots) {
+      const input=receipt.querySelector('[data-receipt-rate]');
+      const promos=[...receipt.querySelectorAll('[data-receipt-promo]')];
+      const rows=[...receipt.querySelectorAll('[data-receipt-row]')];
+      const net=receipt.querySelector('[data-receipt-net]');
+      const visual=receipt.querySelector('[data-receipt-visual]');
+      const segments=visual?.querySelectorAll('[data-receipt-seg]') ?? [];
+      const formatter=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+      const money=n=>formatter.format(n);
+      let receiptReady = false;
+      const update=()=>{
+        const start=input.valueAsNumber;
+        const valid=input.validity.valid&&Number.isFinite(start);
+        input.setAttribute('aria-invalid',String(!valid));
+        if(visual) visual.hidden=!valid||start===0;
+        receipt.querySelector('.receipt-error').textContent=valid?'':'Enter a rate from $0 to $1,000,000, with up to two decimal places.';
+        if(!valid){
+          net.getAnimations().forEach(animation=>animation.cancel());
+          net.textContent='—';
+          receipt.querySelector('[data-receipt-savings]').textContent='Result unavailable';
+          rows.forEach(row=>{row.querySelector('[data-receipt-cut]').textContent='—';row.querySelector('[data-receipt-detail]').textContent='Check the starting rate';});return;
+        }
+        let balance=start;
+        const promoCuts=[];
+        promos.forEach((toggle,i)=>{
+          const previous = rows[i].querySelector('[data-receipt-detail]').textContent;
+          const percent=Number(toggle.dataset.receiptPromo),before=balance;
+          const result=stackDiscounts(before,toggle.checked?[percent]:[]);
+          balance=result.net;
+          promoCuts.push(toggle.checked?result.cuts[0]:0);
+          rows[i].classList.toggle('is-receipt-inactive',!toggle.checked);
+          rows[i].querySelector('[data-receipt-cut]').textContent=toggle.checked?'−'+money(result.cuts[0]):'—';
+          rows[i].querySelector('[data-receipt-detail]').textContent=toggle.checked?`${percent}% of ${money(before)} · Remaining ${money(balance)}`:'Not applied · Balance unchanged';
+          if (receiptReady && previous !== rows[i].querySelector('[data-receipt-detail]').textContent) {
+            animateFeedback(rows[i].querySelector('[data-receipt-cut]'), [{opacity:.8,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}], 280, i * 35);
+          }
+        });
+        const total=stackDiscounts(start,promos.filter(x=>x.checked).map(x=>Number(x.dataset.receiptPromo)));
+        const nextNet=money(total.net);
+        const changed=net.textContent!==nextNet;
+        net.textContent=nextNet;
+        receipt.querySelector('[data-receipt-savings]').textContent=`You save ${money(start-total.net)} · ${total.effective}% effective discount`;
+        if(start>0){
+          const amounts=[total.net,...promoCuts];
+          segments.forEach((segment,index)=>{
+            segment.style.width=`${(amounts[index]/start*100).toFixed(2)}%`;
+          });
+        }
+        if(changed){
+          animateFeedback(net,
+            [{opacity:.85,transform:'translateY(2px)'},{opacity:1,transform:'translateY(0)'}],
+            320
+          );
+        }
+        receiptReady = true;
+      };
+      [input,...promos].forEach(control=>{control.disabled=false;control.addEventListener('input',()=>{net.setAttribute('aria-live','polite');update();});});
+      update();
+      const example=count=>{
+        promos.forEach((toggle,i)=>toggle.checked=i<count);update();
+        if(count>0) animateFeedback(rows[count-1],
+          [{opacity:.85,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],
+          360
+        );
+      };
+      const state = register(receipt.closest('[data-glass-demo]')||receipt,5200,[
+        {at:0,run:()=>example(1)},
+        {at:1400,run:()=>example(2)},
+        {at:3000,run:()=>example(3)},
+      ]);
+      added.push({ target: state.target, onVisible(visible) { state.visible = visible; state.sync(); } });
     }
-    let balance=start;
-    const promoCuts=[];
-    promos.forEach((toggle,i)=>{
-      const previous = rows[i].querySelector('[data-receipt-detail]').textContent;
-      const percent=Number(toggle.dataset.receiptPromo),before=balance;
-      const result=stackDiscounts(before,toggle.checked?[percent]:[]);
-      balance=result.net;
-      promoCuts.push(toggle.checked?result.cuts[0]:0);
-      rows[i].classList.toggle('is-receipt-inactive',!toggle.checked);
-      rows[i].querySelector('[data-receipt-cut]').textContent=toggle.checked?'−'+money(result.cuts[0]):'—';
-      rows[i].querySelector('[data-receipt-detail]').textContent=toggle.checked?`${percent}% of ${money(before)} · Remaining ${money(balance)}`:'Not applied · Balance unchanged';
-      if (receiptReady && previous !== rows[i].querySelector('[data-receipt-detail]').textContent) {
-        animateFeedback(rows[i].querySelector('[data-receipt-cut]'), [{opacity:.8,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}], 280, i * 35);
-      }
-    });
-    const total=stackDiscounts(start,promos.filter(x=>x.checked).map(x=>Number(x.dataset.receiptPromo)));
-    const nextNet=money(total.net);
-    const changed=net.textContent!==nextNet;
-    net.textContent=nextNet;
-    receipt.querySelector('[data-receipt-savings]').textContent=`You save ${money(start-total.net)} · ${total.effective}% effective discount`;
-    if(start>0){
-      const amounts=[total.net,...promoCuts];
-      segments.forEach((segment,index)=>{
-        segment.style.width=`${(amounts[index]/start*100).toFixed(2)}%`;
-      });
-    }
-    if(changed){
-      animateFeedback(net,
-        [{opacity:.85,transform:'translateY(2px)'},{opacity:1,transform:'translateY(0)'}],
-        320
-      );
-    }
-    receiptReady = true;
-  };
-  [input,...promos].forEach(control=>{control.disabled=false;control.addEventListener('input',()=>{net.setAttribute('aria-live','polite');update();});});
-  update();
-  const example=count=>{
-    promos.forEach((toggle,i)=>toggle.checked=i<count);update();
-    if(count>0) animateFeedback(rows[count-1],
-      [{opacity:.85,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],
-      360
-    );
-  };
-  register(receipt.closest('[data-glass-demo]')||receipt,5200,[
-    {at:0,run:()=>example(1)},
-    {at:1400,run:()=>example(2)},
-    {at:3000,run:()=>example(3)},
-  ]);
+    observeDemoReveals(added);
+  });
 }
 
 const deploy = document.querySelector("[data-mini-deploy]");
@@ -560,8 +566,20 @@ if (language) {
   );
 }
 
-for (const root of document.querySelectorAll('[data-flow-atlas]')) {
-  controllers.push(initFlowAtlas(root, motionPaused, animateFeedback));
+const flowAtlasRoots = document.querySelectorAll('[data-flow-atlas]');
+if (flowAtlasRoots.length) {
+  import('./flow-atlas-demo.mjs?v=9047ae5bdf63').then(({ initFlowAtlas }) => {
+    const added = [...flowAtlasRoots].map(root => {
+      const state = initFlowAtlas(root, motionPaused, animateFeedback);
+      controllers.push(state);
+      return {
+        target: state.target,
+        onVisible(visible) { state.visible = visible; state.sync(); },
+      };
+    });
+    observeDemoReveals(added);
+    syncMotion();
+  });
 }
 
 function syncMotion() {
@@ -717,15 +735,20 @@ if (nav) {
   const links = [...nav.querySelectorAll("a")];
   // A disclosure on compact screens; without JS the existing route links stay visible.
   const compact = matchMedia("(max-width:767px)");
-  const menuButton = document.createElement("button");
-  menuButton.type = "button";
-  menuButton.className = "nav-menu-toggle";
-  menuButton.setAttribute("aria-expanded", "false");
-  nav.id = "portfolio-navigation";
-  menuButton.setAttribute("aria-controls", nav.id);
-  menuButton.innerHTML =
-    'Menu <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#chevron-down"/></svg>';
-  header.insertBefore(menuButton, nav);
+  let menuButton = header.querySelector(".nav-menu-toggle");
+  if (!menuButton) {
+    menuButton = document.createElement("button");
+    menuButton.type = "button";
+    menuButton.className = "nav-menu-toggle";
+    menuButton.setAttribute("aria-expanded", "false");
+    nav.id = nav.id || "portfolio-navigation";
+    menuButton.setAttribute("aria-controls", nav.id);
+    menuButton.innerHTML =
+      'Menu <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="images/interface-icons.svg#chevron-down"/></svg>';
+    header.insertBefore(menuButton, nav);
+  } else if (!nav.id) {
+    nav.id = "portfolio-navigation";
+  }
   const contact = header.querySelector(".nav-contact")?.cloneNode(true);
   if (contact) {
     contact.className = "nav-menu-contact";
@@ -816,98 +839,53 @@ if (nav) {
   addEventListener("pageshow", restoreNavigation);
   document.fonts.ready.then(scheduleNavigation);
   scroll();
-  if (!motionPaused()) {
-    const animation = header.animate(
-      [
-        {
-          opacity: 0.5,
-          transform: "translateX(-50%) translateY(-8px)",
-        },
-        {
-          opacity: 1,
-          transform: "translateX(-50%) translateY(0)",
-        },
-      ],
-      { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" },
-    );
-    arrivals.add(animation);
-    animation.finished
-      .catch(() => {})
-      .finally(() => arrivals.delete(animation));
-  }
 }
 
-// On touch or narrow mobile viewports, update each visible plate's focus target
-// on scroll rAF and let compositor-thread CSS easing smooth scale and glow.
+// On touch or narrow mobile viewports, toggle discrete plate states with
+// IntersectionObservers so compositor-thread CSS easing runs without scroll-frame reads.
 const editorialPlates = [...document.querySelectorAll('[data-editorial-plate]')];
 const scrollSpotlight = matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)');
 if (editorialPlates.length && 'IntersectionObserver' in window) {
+  const canSpotlight = () =>
+    scrollSpotlight.matches && !document.hidden && !motionPaused() && document.documentElement.dataset.motion !== 'off';
   const visiblePlates = new Set();
-  const paintedFocus = new WeakMap();
-  let plateFrame = 0;
-  const resetPlate = plate => {
-    if (paintedFocus.get(plate) === '0') return;
-    paintedFocus.set(plate, '0');
-    plate.style.setProperty('--plate-focus', '0');
-  };
-  const targetFocusFor = plate => {
-    const box = plate.getBoundingClientRect();
-    const center = (box.top + box.bottom) / 2;
-    const focalY = innerHeight * 0.44;
-    const plateau = innerHeight * 0.06;
-    const falloff = Math.max(1, innerHeight * 0.46);
-    const distance = Math.abs(center - focalY);
-    const raw = Math.max(0, Math.min(1, 1 - Math.max(0, distance - plateau) / falloff));
-    return raw * raw * (3 - 2 * raw);
-  };
-  const updatePlateSpotlight = () => {
-    plateFrame = 0;
-    const enabled = scrollSpotlight.matches && !document.hidden && !motionPaused() && document.documentElement.dataset.motion !== 'off';
-    if (!enabled) {
-      editorialPlates.forEach(plate => {
-        paintedFocus.delete(plate);
-        plate.style.removeProperty('--plate-focus');
-      });
-      return;
-    }
-    for (const plate of visiblePlates) {
-      const formatted = targetFocusFor(plate).toFixed(3);
-      if (paintedFocus.get(plate) !== formatted) {
-        plate.style.setProperty('--plate-focus', formatted);
-        paintedFocus.set(plate, formatted);
-      }
+  const litPlates = new Set();
+  const syncPlates = () => {
+    const enabled = canSpotlight();
+    for (const plate of editorialPlates) {
+      plate.classList.toggle('is-plate-visible', enabled && visiblePlates.has(plate));
+      plate.classList.toggle('is-plate-lit', enabled && litPlates.has(plate));
     }
   };
-  const schedulePlateSpotlight = () => {
-    if (!plateFrame && (visiblePlates.size || !scrollSpotlight.matches)) {
-      plateFrame = requestAnimationFrame(updatePlateSpotlight);
-    }
-  };
-  const observer = new IntersectionObserver(entries => {
+  const visibleObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      entry.target.classList.toggle('is-plate-visible', entry.isIntersecting);
       if (entry.isIntersecting) visiblePlates.add(entry.target);
-      else {
-        visiblePlates.delete(entry.target);
-        resetPlate(entry.target);
-      }
+      else visiblePlates.delete(entry.target);
     }
-    schedulePlateSpotlight();
-  }, { rootMargin: '120px 0px' });
-  editorialPlates.forEach(plate => observer.observe(plate));
-  addEventListener('scroll', schedulePlateSpotlight, { passive: true });
-  addEventListener('resize', schedulePlateSpotlight, { passive: true });
-  scrollSpotlight.addEventListener?.('change', schedulePlateSpotlight);
-  document.addEventListener('visibilitychange', schedulePlateSpotlight);
-  document.addEventListener('portfolio:motionchange', schedulePlateSpotlight);
+    syncPlates();
+  }, { rootMargin: '240px 0px' });
+  const litObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) litPlates.add(entry.target);
+      else litPlates.delete(entry.target);
+    }
+    syncPlates();
+  }, { rootMargin: '-26% 0px -34% 0px', threshold: 0.05 });
+  for (const plate of editorialPlates) {
+    visibleObserver.observe(plate);
+    litObserver.observe(plate);
+  }
+  scrollSpotlight.addEventListener?.('change', syncPlates);
+  document.addEventListener('visibilitychange', syncPlates);
+  document.addEventListener('portfolio:motionchange', syncPlates);
 }
 
 // Preserve the marquee's position while it is offscreen or the tab is hidden.
 for (const reel of document.querySelectorAll('.employer-reel')) {
   const track=reel.querySelector('.employer-reel-track');
-  let visible=false;
-  const sync=()=>{track.style.animationPlayState=visible&&!document.hidden&&!motionPaused()?'running':'paused';};
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
+  let visible=true, observed=false;
+  const sync=()=>{track.style.animationPlayState=(!observed||visible)&&!document.hidden&&!motionPaused()?'running':'paused';};
+  const observer=new IntersectionObserver(([entry])=>{observed=true;visible=entry.isIntersecting;sync();});
   observer.observe(reel);
   document.addEventListener('visibilitychange',sync);
   document.addEventListener('portfolio:motionchange',sync);

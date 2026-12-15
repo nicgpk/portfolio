@@ -26,7 +26,7 @@ function setup({reduced = false, motion = 'on', coarse = false} = {}) {
   let scrollLeft = 0;
   let nextFrame;
   let nextTimer;
-  let intersectionChanged;
+  const intersectionObservers = [];
   let motionChanged;
   const track = {
     ...events(),
@@ -66,8 +66,12 @@ function setup({reduced = false, motion = 'on', coarse = false} = {}) {
     },
     ResizeObserver: class {observe() {}},
     IntersectionObserver: class {
-      constructor(callback) {intersectionChanged = callback;}
+      constructor(callback, options = {}) {
+        const observer = {callback, options, disconnected: false, disconnect() {this.disconnected = true;}};
+        intersectionObservers.push(observer);
+      }
       observe() {}
+      disconnect() {}
     },
     requestAnimationFrame(callback) {
       nextFrame = callback;
@@ -86,7 +90,15 @@ function setup({reduced = false, motion = 'on', coarse = false} = {}) {
     posters,
     preference,
     track,
-    show(visible) {intersectionChanged([{isIntersecting: visible}]);},
+    show(visible) {
+      for (const observer of intersectionObservers) {
+        if (!observer.disconnected) observer.callback([{isIntersecting: visible}]);
+      }
+    },
+    approach(visible) {
+      const observer = intersectionObservers.find(item => item.options.rootMargin);
+      if (observer && !observer.disconnected) observer.callback([{isIntersecting: visible}]);
+    },
     setMotion(value) {
       document.documentElement.dataset.motion = value;
       motionChanged();
@@ -148,9 +160,23 @@ test('the film reel leaves other keys and browser shortcuts alone', () => {
   assert.equal(track.scrollLeft, 0);
 });
 
-test('visible autoplay moves continuously and wraps across identical poster copies', () => {
-  const {track, posters, show, frame} = setup();
+test('film reel defers layout and poster cloning until approaching viewport or keyboard input', () => {
+  const {track, posters, approach, show, frame} = setup();
+  assert.equal(posters.length, 5);
+  assert.equal(track.style.scrollSnapType, undefined);
   assert.equal(frame(0), false);
+  approach(true);
+  assert.equal(posters.length, 10);
+  assert.equal(track.style.scrollSnapType, 'none');
+  show(true);
+  assert.equal(frame(0), true);
+});
+
+test('visible autoplay moves continuously and wraps across identical poster copies', () => {
+  const {track, posters, approach, show, frame} = setup();
+  assert.equal(frame(0), false);
+  assert.equal(posters.length, 5);
+  approach(true);
   assert.equal(posters.length, 10);
   assert.ok(posters.slice(5).every(poster => poster['aria-hidden'] === 'true' && poster.inert));
   assert.equal(track.style.scrollSnapType, 'none');
